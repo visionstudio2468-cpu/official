@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loft Mahmoud Awad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serifLux: ['Georgia', 'Times New Roman', 'serif']
+          },
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#141418',
+            surface: '#1b1b21',
+            gold: '#d4af37',
+            goldLight: '#f3d778',
+            goldDark: '#8e6d13'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.08), transparent 40%),
+        #09090b;
+    }
+
+    .gold-box {
+      background: linear-gradient(145deg, #1b1b22 0%, #101015 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(243, 215, 120, 0.25);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gold-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(243, 215, 120, 0.9);
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.75),
+        0 0 18px rgba(212, 175, 55, 0.2),
+        inset 0 1px 0 rgba(243, 215, 120, 0.4);
+    }
+
+    .gold-text-shimmer {
+      background: linear-gradient(90deg, #bf953f, #fcf6ba, #d4af37, #aa771c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .emblem-ring {
+      background: conic-gradient(from 45deg, #8e6d13, #f3d778, #d4af37, #7a5c0e, #f3d778, #8e6d13);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.22);
+      animation: goldRingFlash 1.25s ease-in-out infinite;
+    }
+
+    @keyframes goldRingFlash {
+      0%, 100% {
+        filter: brightness(0.95);
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+      }
+      50% {
+        filter: brightness(1.45);
+        box-shadow:
+          0 0 36px rgba(243, 215, 120, 0.85),
+          0 0 60px rgba(212, 175, 55, 0.45);
+      }
+    }
+
+    .racing-flash {
+      animation: goldTextFlash 1.25s ease-in-out infinite;
+    }
+
+    @keyframes goldTextFlash {
+      0%, 100% {
+        opacity: 0.78;
+        filter: brightness(0.95);
+        text-shadow: 0 0 6px rgba(212, 175, 55, 0.2);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.5);
+        text-shadow:
+          0 0 14px rgba(243, 215, 120, 0.9),
+          0 0 26px rgba(212, 175, 55, 0.6);
+      }
+    }
+
+    .nav-card-pulse {
+      animation: navCardPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes navCardPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 10px 25px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(243, 215, 120, 0.25);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow:
+          0 14px 30px rgba(0, 0, 0, 0.75),
+          0 0 16px rgba(212, 175, 55, 0.28),
+          inset 0 1px 0 rgba(243, 215, 120, 0.4);
+      }
+    }
+
+    @media print {
+      body > *:not(#pedigreeImageViewerModal) {
+        display: none !important;
+      }
+      #pedigreeImageViewerModal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #pedigreeImageViewerModal .bg-charcoal {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-zinc-100 antialiased selection:bg-gold/30 selection:text-goldLight">
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-zinc-900 border border-gold/60 text-goldLight px-4 py-2.5 rounded-2xl shadow-2xl text-center text-sm font-semibold">
+  </div>
+
+  <!-- Auto Backup Prompt Modal (After Any Change) -->
+  <div id="autoBackupPromptModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-gold/60 rounded-2xl p-5 flex flex-col gap-3.5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
+        <h3 class="text-base font-bold text-goldLight">حفظ نسخة احتياطية على Google Drive</h3>
+        <button type="button" onclick="closeAutoBackupPromptModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+        تم حفظ التعديل بنجاح. يُفضَّل تصدير نسخة احتياطية الآن ورفعها على <strong class="text-goldLight">Google Drive</strong> لضمان عدم ضياع البيانات.
+      </p>
+      <div class="flex flex-wrap items-center justify-start gap-2 pt-1">
+        <button type="button" onclick="triggerExportAndOpenDrive()" class="px-4 py-2 rounded-xl bg-gold text-obsidian text-xs font-extrabold hover:bg-goldLight cursor-pointer">
+          تصدير النسخة وفتح Drive
+        </button>
+        <button type="button" onclick="triggerExportOnlyFromPrompt()" class="px-3.5 py-2 rounded-xl bg-surface border border-gold/45 text-goldLight text-xs font-bold hover:border-gold cursor-pointer">
+          تصدير JSON فقط
+        </button>
+        <button type="button" onclick="closeAutoBackupPromptModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-semibold hover:text-white cursor-pointer">
+          لاحقاً
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <main id="homeView" class="min-h-screen w-full max-w-2xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center justify-between gap-6">
+    <header class="w-full flex flex-col items-center gap-3 pt-2">
+      <!-- Center Golden Pigeon Emblem -->
+      <div class="relative mt-2 flex flex-col items-center justify-center gap-3">
+        <div class="emblem-ring w-48 h-48 sm:w-56 sm:h-56 rounded-full p-[3px] flex items-center justify-center">
+          <div class="w-full h-full rounded-full overflow-hidden bg-charcoal border border-obsidian flex items-center justify-center relative">
+            <svg viewBox="0 0 240 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loft Mahmoud Awad Emblem">
+              <defs>
+                <radialGradient id="minLogoBg" cx="50%" cy="42%" r="62%">
+                  <stop offset="0%" stop-color="#1c1c23" />
+                  <stop offset="100%" stop-color="#070709" />
+                </radialGradient>
+                <linearGradient id="minGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff4b8" />
+                  <stop offset="45%" stop-color="#e2b842" />
+                  <stop offset="100%" stop-color="#8c640d" />
+                </linearGradient>
+              </defs>
+
+              <rect width="240" height="240" fill="url(#minLogoBg)" />
+              <circle cx="120" cy="120" r="110" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="1.3" />
+              <circle cx="120" cy="120" r="103" fill="none" stroke="rgba(212, 175, 55, 0.16)" stroke-width="0.8" />
+
+              <!-- LOFT -->
+              <text
+                x="120"
+                y="102"
+                text-anchor="middle"
+                fill="url(#minGoldGrad)"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-weight="bold"
+                font-size="28"
+                letter-spacing="4"
+              >
+                LOFT
+              </text>
+
+              <!-- Decorative Gold Divider -->
+              <line x1="56" y1="117" x2="184" y2="117" stroke="url(#minGoldGrad)" stroke-width="1.3" stroke-linecap="round" />
+
+              <!-- MAHMOUD AWAD -->
+              <text
+                x="120"
+                y="142"
+                text-anchor="middle"
+                fill="url(#minGoldGrad)"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-weight="bold"
+                font-size="16.5"
+                letter-spacing="1.2"
+              >
+                MAHMOUD AWAD
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RACING PIGEONS Below Circle -->
+        <div class="font-serifLux text-sm sm:text-base md:text-lg font-bold tracking-[0.22em] uppercase gold-text-shimmer racing-flash text-center">
+          RACING PIGEONS
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Action Sections -->
+    <section class="w-full flex flex-col gap-4">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <button type="button" onclick="openView('stockHomeView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer">
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">STOCK</span>
+        </button>
+
+        <button type="button" onclick="openView('breedingView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer" style="animation-delay: 0.25s;">
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">BREEDING</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <button type="button" onclick="openView('feedView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer" style="animation-delay: 0.5s;">
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">FEED</span>
+        </button>
+
+        <button type="button" onclick="openView('treatmentsView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer" style="animation-delay: 0.75s;">
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">TREATMENTS</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Backup & Quick Stats Footer -->
+    <footer class="w-full bg-charcoal/90 border border-gold/25 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-xs text-zinc-300 text-center">
+      <div class="flex items-center justify-center gap-3">
+        <span>Stock: <strong id="homeStockCount" class="text-goldLight">0</strong></span>
+        <span>•</span>
+        <span>Breeding: <strong id="homeBreedingCount" class="text-goldLight">0</strong></span>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <button type="button" onclick="exportBackupJSON()" class="px-3 py-1.5 rounded-xl bg-surface hover:bg-zinc-800 border border-gold/40 text-goldLight font-medium cursor-pointer">
+          Export JSON
+        </button>
+        <label class="px-3 py-1.5 rounded-xl bg-surface hover:bg-zinc-800 border border-gold/40 text-goldLight font-medium cursor-pointer">
+          Import JSON
+          <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+      </div>
+      <div class="pt-1.5 mt-0.5 border-t border-gold/15 w-full flex flex-col items-center gap-0.5 text-[7px] leading-tight text-zinc-400/80">
+        <span>Direct by Mahmoud Awad</span>
+        <span>01069696229</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== STOCK HOME VIEW ==================== -->
+  <section id="stockHomeView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-6">
+    <div class="flex items-center justify-between gap-3">
+      <button type="button" onclick="openView('homeView')" class="px-4 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl sm:text-2xl font-bold gold-text-shimmer tracking-wider inline-block animate-pulse">STOCK</h2>
+      <button type="button" onclick="openAddBirdModal('male')" class="px-4 py-2 rounded-xl bg-gold/20 border border-gold text-goldLight text-sm font-semibold hover:bg-gold/30 cursor-pointer">
+        + Add Bird
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 my-auto py-6">
+      <button type="button" onclick="openStockCategoryPage('male')" class="gold-box nav-card-pulse rounded-2xl py-8 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer">
+        <span class="font-serifLux text-xl sm:text-2xl font-bold gold-text-shimmer">COCKS</span>
+        <span class="text-sm text-zinc-200 font-semibold" dir="rtl">الذكور</span>
+        <span id="cocksBadge" class="mt-1 px-3 py-0.5 rounded-full bg-obsidian/80 border border-gold/30 text-xs text-goldLight">0</span>
+      </button>
+
+      <button type="button" onclick="openStockCategoryPage('female')" class="gold-box nav-card-pulse rounded-2xl py-8 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer" style="animation-delay: 0.3s;">
+        <span class="font-serifLux text-xl sm:text-2xl font-bold gold-text-shimmer">HENS</span>
+        <span class="text-sm text-zinc-200 font-semibold" dir="rtl">الإناث</span>
+        <span id="hensBadge" class="mt-1 px-3 py-0.5 rounded-full bg-obsidian/80 border border-gold/30 text-xs text-goldLight">0</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== STOCK SUB-LIST VIEW ==================== -->
+  <section id="stockListView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('stockHomeView')" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+        ← Stock
+      </button>
+      <h2 id="stockListTitle" class="font-sans text-lg sm:text-xl font-extrabold text-white tracking-wide">COCKS</h2>
+      <div class="w-14"></div>
+    </div>
+
+    <div class="flex gap-2">
+      <input
+        id="stockSearchInput"
+        type="text"
+        oninput="renderStockList()"
+        placeholder="Search ring number or year..."
+        class="w-full bg-charcoal border border-gold/30 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
+      />
+    </div>
+
+    <div id="stockListContainer" class="flex flex-col gap-2.5"></div>
+  </section>
+
+  <!-- ==================== BIRD DETAILS VIEW ==================== -->
+  <section id="birdDetailView" class="hidden min-h-screen w-full max-w-4xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <button type="button" onclick="openStockCategoryPage(currentStockGender)" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+        ← Back
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button id="detailPedigreeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-gold text-obsidian text-[11px] font-bold hover:bg-goldLight cursor-pointer whitespace-nowrap">
+          Pedigree • PDF
+        </button>
+        <button id="editBirdBtn" type="button" aria-label="Edit" title="Edit" class="p-1.5 rounded-lg bg-surface border border-gold/40 text-goldLight hover:border-gold cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+          </svg>
+        </button>
+        <button id="deleteBirdBtn" type="button" aria-label="Delete" title="Delete" class="p-1.5 rounded-lg bg-red-950/70 border border-red-500/50 text-red-200 hover:bg-red-900/70 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="birdDetailContent" class="flex flex-col gap-4"></div>
+  </section>
+
+  <!-- ==================== BREEDING VIEW ==================== -->
+  <section id="breedingView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl font-bold gold-text-shimmer tracking-wider">BREEDING</h2>
+      <button type="button" onclick="openAddPairModal()" class="px-3.5 py-2 rounded-xl bg-gold/20 border border-gold text-goldLight text-sm font-semibold hover:bg-gold/30 cursor-pointer">
+        + New Pair
+      </button>
+    </div>
+
+    <div class="flex gap-2">
+      <input
+        id="breedingSearchInput"
+        type="text"
+        oninput="renderBreedingList()"
+        placeholder="Search breeding ring number..."
+        class="w-full bg-charcoal border border-gold/30 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
+      />
+    </div>
+
+    <div id="breedingListContainer" class="flex flex-col gap-3"></div>
+  </section>
+
+  <!-- ==================== FEED VIEW ==================== -->
+  <section id="feedView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl font-bold gold-text-shimmer tracking-wider">FEED <span class="text-sm text-zinc-300" dir="rtl">(العلف)</span></h2>
+      <button type="button" onclick="openNewFeedTypeModal()" class="px-2.5 py-1 rounded-lg bg-gold/20 border border-gold text-[11px] font-bold text-goldLight hover:bg-gold/30 cursor-pointer" dir="rtl">
+        إضافة
+      </button>
+    </div>
+
+    <div id="feedMixesContainer" class="flex flex-col gap-4" dir="rtl"></div>
+  </section>
+
+  <!-- ==================== NEW FEED TYPE MODAL ==================== -->
+  <div id="newFeedTypeModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-gold/50 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="newFeedTypeModalTitle" class="text-base font-bold text-goldLight">إضافة نوع جديد</h3>
+        <button type="button" onclick="closeNewFeedTypeModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleNewFeedTypeSubmit(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="editingFeedMixId" />
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم العلّفة / النوع</label>
+          <input id="newFeedMixName" type="text" required placeholder="مثال: علّفة سباق أو علّفة قطر" class="w-full bg-obsidian border border-gold/35 focus:border-gold rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs text-zinc-300">المحتويات (الكيلو والنوع)</label>
+            <button type="button" onclick="addNewFeedModalRow()" class="px-2.5 py-1 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-[11px] font-bold text-goldLight cursor-pointer">
+              + بند
+            </button>
+          </div>
+          <div id="newFeedModalItemsList" class="flex flex-col gap-2 max-h-60 overflow-y-auto"></div>
+        </div>
+        <div class="flex justify-start gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-obsidian text-xs font-extrabold hover:bg-goldLight cursor-pointer">حفظ</button>
+          <button type="button" onclick="closeNewFeedTypeModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-xs font-semibold cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TREATMENTS VIEW ==================== -->
+  <section id="treatmentsView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl font-bold gold-text-shimmer tracking-wider">TREATMENTS <span class="text-sm text-zinc-300" dir="rtl">(العلاجات)</span></h2>
+      <button type="button" aria-label="إضافة علاج" title="إضافة علاج" onclick="openTreatmentModal()" class="p-1.5 rounded-lg bg-gold/20 border border-gold text-goldLight hover:bg-gold/30 cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </button>
+    </div>
+    <div id="treatmentsListContainer" class="flex flex-col gap-3"></div>
+  </section>
+
+  <!-- ==================== ADD / EDIT BIRD MODAL ==================== -->
+  <div id="birdModal" class="fixed inset-0 z-50 hidden bg-black/80 overflow-y-auto p-4">
+    <div class="max-w-2xl mx-auto my-6 bg-charcoal border border-gold/50 rounded-2xl p-5 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-gold/20 pb-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 id="birdModalTitle" class="text-lg font-bold text-goldLight">Add Bird & Pedigree</h3>
+          <label class="px-2.5 py-1 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/60 text-[11px] text-goldLight font-bold cursor-pointer">
+            Choose Photo
+            <input id="pedigreeImagePickerInput" type="file" accept="image/*" onchange="handlePedigreeImagePick(event)" class="hidden" />
+          </label>
+        </div>
+        <button type="button" onclick="closeBirdModal()" class="px-3 py-1 rounded-lg bg-surface text-zinc-300 hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+
+      <form id="birdForm" onsubmit="handleBirdSubmit(event)" class="flex flex-col gap-4">
+        <input type="hidden" id="birdEditId" />
+
+        <!-- Select Boxes From Pedigree Image & Copy Text -->
+        <div id="pedigreeImageSelectorBox" class="hidden bg-obsidian/90 border border-gold/35 rounded-xl p-4 flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-goldLight" dir="rtl">تحديد من الصورة ونسخ النص إلى التفاصيل</h4>
+            <select
+              id="pedigreeSlotDropdown"
+              onchange="selectPedigreePickerSlot(this.value)"
+              dir="rtl"
+              class="bg-charcoal border border-gold/50 rounded-lg px-3 py-1.5 text-xs font-bold text-goldLight outline-none focus:border-gold cursor-pointer"
+            ></select>
+          </div>
+
+          <div class="relative w-full bg-black border border-gold/30 rounded-xl overflow-hidden select-none">
+            <img id="pedigreeSourcePickerImg" alt="Pedigree Source" class="w-full h-auto block" />
+            <canvas id="pedigreeSelectionOverlayCanvas" class="absolute inset-0 w-full h-full touch-none cursor-crosshair"></canvas>
+          </div>
+
+          <div class="flex items-center justify-end">
+            <button
+              id="importTextBtn"
+              type="button"
+              onclick="importSelectedBoxTextToTargetDetails()"
+              class="px-4 py-2 rounded-xl bg-amber-400 text-zinc-950 text-xs font-extrabold hover:bg-amber-300 transition-colors cursor-pointer"
+            >
+              Import Text
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs font-extrabold text-goldLight tracking-wide" dir="rtl">الجيل الأول (الفرد)</div>
+
+        <div>
+          <label for="birdBredBy" class="block text-xs font-bold text-goldLight mb-1" dir="rtl">
+            إنتاج / فرخ مين (Bred By / Offspring Of)
+          </label>
+          <input
+            id="birdBredBy"
+            type="text"
+            dir="rtl"
+            placeholder="مثال: محمود عوض / زوج رقم 1"
+            class="w-full bg-obsidian border border-gold/40 focus:border-gold rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none"
+          />
+        </div>
+
+        <div class="bg-obsidian border border-gold/45 rounded-xl px-4 py-2.5 flex items-center gap-3 whitespace-nowrap overflow-x-auto">
+          <span class="text-xs font-bold text-goldLight shrink-0">Ring:</span>
+          <div id="liveRingPreview" class="text-base sm:text-lg font-bold tracking-wider"></div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Origin</label>
+            <input id="birdOrigin" type="text" oninput="updateLiveRingPreview()" placeholder="EG / NL" class="w-full bg-obsidian border border-gold/35 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Year</label>
+            <input id="birdYear" type="text" oninput="updateLiveRingPreview()" placeholder="24 / 25" class="w-full bg-obsidian border border-gold/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Ring #</label>
+            <input id="birdRing" type="text" required oninput="updateLiveRingPreview()" placeholder="105" class="w-full bg-obsidian border border-gold/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Gender</label>
+            <select id="birdGender" class="w-full bg-obsidian border border-gold/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold">
+              <option value="male">Cock (♂)</option>
+              <option value="female">Hen (♀)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Color / Strain</label>
+          <input id="birdColor" type="text" placeholder="Blue Bar / Mealy" class="w-full bg-obsidian border border-gold/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Bird Details</label>
+          <textarea id="birdDetails" rows="2" placeholder="Details for this bird..." class="w-full bg-obsidian border border-gold/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold"></textarea>
+        </div>
+
+        <!-- Ancestors up to Generation 5 -->
+        <div class="bg-obsidian/80 border border-gold/25 rounded-xl p-4 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-goldLight">Pedigree Ancestors (Gen 2 – Gen 5)</h4>
+            <span class="text-[11px] text-zinc-400">Details</span>
+          </div>
+
+          <details open class="bg-charcoal/60 border border-gold/20 rounded-xl p-3">
+            <summary class="text-xs font-bold text-goldLight cursor-pointer select-none" dir="rtl">الجيل الثاني — الأب والأم (♂ / ♀)</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3" id="gen2AncestorInputs"></div>
+          </details>
+
+          <details open class="bg-charcoal/60 border border-gold/20 rounded-xl p-3">
+            <summary class="text-xs font-bold text-goldLight cursor-pointer select-none" dir="rtl">الجيل الثالث — الجدود (Grandparents)</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3" id="gen3AncestorInputs"></div>
+          </details>
+
+          <details class="bg-charcoal/60 border border-gold/20 rounded-xl p-3">
+            <summary class="text-xs font-bold text-goldLight cursor-pointer select-none" dir="rtl">الجيل الرابع</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3" id="gen4AncestorInputs"></div>
+          </details>
+
+          <details class="bg-charcoal/60 border border-gold/20 rounded-xl p-3">
+            <summary class="text-xs font-bold text-goldLight cursor-pointer select-none" dir="rtl">الجيل الخامس</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3" id="gen5AncestorInputs"></div>
+          </details>
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Notes</label>
+          <textarea id="birdNotes" rows="2" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBirdModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-sm font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gold text-obsidian text-sm font-bold hover:bg-goldLight cursor-pointer">Save Bird</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD PAIR MODAL ==================== -->
+  <div id="pairModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-charcoal border border-gold/50 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-goldLight">Add Breeding Pair</h3>
+        <button type="button" onclick="closePairModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handlePairSubmit(event)" class="flex flex-col gap-3">
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Origin</label>
+            <input id="pairOrigin" type="text" placeholder="EG / NL" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Year</label>
+            <input id="pairYear" type="text" placeholder="24 / 27" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Ring #</label>
+            <input id="pairRing" type="text" required placeholder="105" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-goldLight mb-1">Sire</label>
+          <select id="pairCock" required class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-goldLight mb-1">Dam</label>
+          <select id="pairHen" required class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold"></select>
+        </div>
+        <input id="pairDate" type="text" placeholder="Pairing Date (e.g. 2026-02-10)" class="bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+        <textarea id="pairNotes" rows="2" placeholder="Eggs / Chicks / Notes..." class="bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closePairModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-sm cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-obsidian text-sm font-bold cursor-pointer">Save Pair</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT TREATMENT MODAL ==================== -->
+  <div id="treatmentModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-charcoal border border-gold/50 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl" dir="rtl">
+      <div class="flex items-center justify-between">
+        <h3 id="treatmentModalTitle" class="text-base font-bold text-goldLight">إضافة / تعديل علاج</h3>
+        <button type="button" onclick="closeTreatmentModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleTreatmentSubmit(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="treatmentEditId" />
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم العلاج</label>
+          <input id="treatmentName" type="text" required placeholder="مثال: مضاد كوكسيديا / فيتامينات" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">الجرعة</label>
+          <input id="treatmentDosage" type="text" required placeholder="مثال: 2 مل على لتر الماء" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">طريقة الاستعمال</label>
+          <textarea id="treatmentUsage" rows="3" required placeholder="اشرح طريقة ومدة الاستعمال..." class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-gold"></textarea>
+        </div>
+        <div class="flex justify-start gap-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-obsidian text-sm font-bold cursor-pointer">حفظ</button>
+          <button type="button" onclick="closeTreatmentModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-sm cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PEDIGREE IMAGE MODAL ==================== -->
+  <div id="pedigreeImageViewerModal" class="fixed inset-0 z-50 hidden bg-black/90 overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto flex flex-col gap-3">
+      <div class="bg-charcoal border border-gold/50 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
+        <div id="pedigreeImageModalTitle" class="text-sm font-bold text-goldLight">Pedigree - PDF</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="downloadPedigreeImageLink" download="LOFT-MAHMOUD-AWAD-Pedigree.png" class="px-3.5 py-1.5 rounded-xl bg-gold text-obsidian text-xs font-extrabold hover:bg-goldLight cursor-pointer">
+            Download Image
+          </a>
+          <button type="button" onclick="printPedigreeImageModal()" class="px-3.5 py-1.5 rounded-xl bg-surface border border-gold/50 text-goldLight text-xs font-bold hover:border-gold cursor-pointer">
+            Print / PDF
+          </button>
+          <button type="button" onclick="closePedigreeImageModal()" class="px-3.5 py-1.5 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs font-bold cursor-pointer">
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-2 sm:p-3 shadow-2xl">
+        <img id="pedigreeGeneratedImageEl" alt="Pedigree Tree Image" class="w-full h-auto block rounded" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'loft_mahmoud_awad_clean_v4';
+
+    const DEFAULT_STATE = {
+      stock: [
+        {
+          id: 'bird_1',
+          bredBy: 'محمود عوض',
+          origin: 'EG',
+          year: '24',
+          ring: '101',
+          gender: 'male',
+          color: 'Blue Bar',
+          details: 'Strong muscle & eye sign',
+          notes: '',
+          pedigree: {
+            sire: { info: 'EG/21 502\nTop Breeder • Blue Bar' },
+            dam: { info: 'EG/21 889\nAce Hen • Chequer' },
+            sireSire: { info: 'EG/19 110\nDistance Cock' },
+            sireDam: { info: 'EG/19 304\nBreeder Hen' },
+            damSire: { info: 'EG/19 771\nAce Sire' },
+            damDam: { info: 'EG/19 902\nTop Dam' },
+            g4_0: { info: 'EG/17 101 • 4th Gen Cock' },
+            g4_1: { info: 'EG/17 102 • 4th Gen Hen' },
+            g4_2: { info: 'EG/17 103 • 4th Gen Cock' },
+            g4_3: { info: 'EG/17 104 • 4th Gen Hen' },
+            g4_4: { info: 'EG/17 105 • 4th Gen Cock' },
+            g4_5: { info: 'EG/17 106 • 4th Gen Hen' },
+            g4_6: { info: 'EG/17 107 • 4th Gen Cock' },
+            g4_7: { info: 'EG/17 108 • 4th Gen Hen' },
+            g4: [
+              { info: 'EG/17 101 • 4th Gen Cock' },
+              { info: 'EG/17 102 • 4th Gen Hen' },
+              { info: 'EG/17 103 • 4th Gen Cock' },
+              { info: 'EG/17 104 • 4th Gen Hen' },
+              { info: 'EG/17 105 • 4th Gen Cock' },
+              { info: 'EG/17 106 • 4th Gen Hen' },
+              { info: 'EG/17 107 • 4th Gen Cock' },
+              { info: 'EG/17 108 • 4th Gen Hen' }
+            ],
+            g5: []
+          }
+        },
+        {
+          id: 'bird_2',
+          bredBy: 'محمود عوض',
+          origin: 'EG',
+          year: '25',
+          ring: '204',
+          gender: 'female',
+          color: 'Mealy',
+          details: 'Fast returns',
+          notes: '',
+          pedigree: {
+            sire: { info: 'EG/22 310\nFast Racer • Mealy' },
+            dam: { info: 'EG/22 615\nSteady Hen • Blue Bar' },
+            sireSire: { info: 'EG/18 402\nLine Foundation Cock' },
+            sireDam: { info: 'EG/18 519\nLine Foundation Hen' },
+            damSire: { info: 'EG/18 688\nMiddle Distance Cock' },
+            damDam: { info: 'EG/18 790\nMiddle Distance Hen' },
+            g4_0: { info: 'EG/16 201 • 4th Gen Cock' },
+            g4_1: { info: 'EG/16 202 • 4th Gen Hen' },
+            g4_2: { info: 'EG/16 203 • 4th Gen Cock' },
+            g4_3: { info: 'EG/16 204 • 4th Gen Hen' },
+            g4_4: { info: 'EG/16 205 • 4th Gen Cock' },
+            g4_5: { info: 'EG/16 206 • 4th Gen Hen' },
+            g4_6: { info: 'EG/16 207 • 4th Gen Cock' },
+            g4_7: { info: 'EG/16 208 • 4th Gen Hen' },
+            g4: [
+              { info: 'EG/16 201 • 4th Gen Cock' },
+              { info: 'EG/16 202 • 4th Gen Hen' },
+              { info: 'EG/16 203 • 4th Gen Cock' },
+              { info: 'EG/16 204 • 4th Gen Hen' },
+              { info: 'EG/16 205 • 4th Gen Cock' },
+              { info: 'EG/16 206 • 4th Gen Hen' },
+              { info: 'EG/16 207 • 4th Gen Cock' },
+              { info: 'EG/16 208 • 4th Gen Hen' }
+            ],
+            g5: []
+          }
+        },
+        {
+          id: 'bird_3',
+          bredBy: 'محمود عوض',
+          origin: 'NL',
+          year: '24',
+          ring: '309',
+          gender: 'male',
+          color: 'Dark Chequer',
+          details: 'Distance line',
+          notes: '',
+          pedigree: {
+            sire: { info: 'NL/21 412\nLong Distance Cock' },
+            dam: { info: 'NL/21 785\nMarathon Hen' },
+            sireSire: { info: 'NL/19 104\nGrand Sire NL' },
+            sireDam: { info: 'NL/19 220\nGrand Dam NL' },
+            damSire: { info: 'NL/19 341\nGrand Sire Line B' },
+            damDam: { info: 'NL/19 490\nGrand Dam Line B' },
+            g4_0: { info: 'NL/17 301 • 4th Gen Cock' },
+            g4_1: { info: 'NL/17 302 • 4th Gen Hen' },
+            g4_2: { info: 'NL/17 303 • 4th Gen Cock' },
+            g4_3: { info: 'NL/17 304 • 4th Gen Hen' },
+            g4_4: { info: 'NL/17 305 • 4th Gen Cock' },
+            g4_5: { info: 'NL/17 306 • 4th Gen Hen' },
+            g4_6: { info: 'NL/17 307 • 4th Gen Cock' },
+            g4_7: { info: 'NL/17 308 • 4th Gen Hen' },
+            g4: [
+              { info: 'NL/17 301 • 4th Gen Cock' },
+              { info: 'NL/17 302 • 4th Gen Hen' },
+              { info: 'NL/17 303 • 4th Gen Cock' },
+              { info: 'NL/17 304 • 4th Gen Hen' },
+              { info: 'NL/17 305 • 4th Gen Cock' },
+              { info: 'NL/17 306 • 4th Gen Hen' },
+              { info: 'NL/17 307 • 4th Gen Cock' },
+              { info: 'NL/17 308 • 4th Gen Hen' }
+            ],
+            g5: []
+          }
+        },
+        {
+          id: 'bird_4',
+          bredBy: 'محمود عوض',
+          origin: 'EG',
+          year: '26',
+          ring: '418',
+          gender: 'female',
+          color: 'Blue Chequer',
+          details: 'Medium distance',
+          notes: '',
+          pedigree: {
+            sire: { info: 'EG/23 190\nStrong Breeder Cock' },
+            dam: { info: 'EG/23 522\nProven Racing Hen' },
+            sireSire: { info: 'EG/20 120\nPaternal Grand Sire' },
+            sireDam: { info: 'EG/20 264\nPaternal Grand Dam' },
+            damSire: { info: 'EG/20 380\nMaternal Grand Sire' },
+            damDam: { info: 'EG/20 495\nMaternal Grand Dam' },
+            g4_0: { info: 'EG/18 401 • 4th Gen Cock' },
+            g4_1: { info: 'EG/18 402 • 4th Gen Hen' },
+            g4_2: { info: 'EG/18 403 • 4th Gen Cock' },
+            g4_3: { info: 'EG/18 404 • 4th Gen Hen' },
+            g4_4: { info: 'EG/18 405 • 4th Gen Cock' },
+            g4_5: { info: 'EG/18 406 • 4th Gen Hen' },
+            g4_6: { info: 'EG/18 407 • 4th Gen Cock' },
+            g4_7: { info: 'EG/18 408 • 4th Gen Hen' },
+            g4: [
+              { info: 'EG/18 401 • 4th Gen Cock' },
+              { info: 'EG/18 402 • 4th Gen Hen' },
+              { info: 'EG/18 403 • 4th Gen Cock' },
+              { info: 'EG/18 404 • 4th Gen Hen' },
+              { info: 'EG/18 405 • 4th Gen Cock' },
+              { info: 'EG/18 406 • 4th Gen Hen' },
+              { info: 'EG/18 407 • 4th Gen Cock' },
+              { info: 'EG/18 408 • 4th Gen Hen' }
+            ],
+            g5: []
+          }
+        },
+        {
+          id: 'bird_5',
+          bredBy: 'محمود عوض',
+          origin: 'BE',
+          year: '25',
+          ring: '512',
+          gender: 'male',
+          color: 'Blue Bar Pied',
+          details: 'Sharp wing & strong keel',
+          notes: 'Test male pedigree',
+          pedigree: {
+            sire: { info: 'BE/22 801\nMarathon Line • Sire' },
+            dam: { info: 'BE/22 844\nConsistent Racer • Dam' },
+            sireSire: { info: 'BE/19 201\nBE Grand Sire 1' },
+            sireDam: { info: 'BE/19 255\nBE Grand Dam 1' },
+            damSire: { info: 'BE/19 312\nBE Grand Sire 2' },
+            damDam: { info: 'BE/19 398\nBE Grand Dam 2' },
+            g4_0: { info: 'BE/17 501 • 4th Gen Cock' },
+            g4_1: { info: 'BE/17 502 • 4th Gen Hen' },
+            g4_2: { info: 'BE/17 503 • 4th Gen Cock' },
+            g4_3: { info: 'BE/17 504 • 4th Gen Hen' },
+            g4_4: { info: 'BE/17 505 • 4th Gen Cock' },
+            g4_5: { info: 'BE/17 506 • 4th Gen Hen' },
+            g4_6: { info: 'BE/17 507 • 4th Gen Cock' },
+            g4_7: { info: 'BE/17 508 • 4th Gen Hen' },
+            g4: [
+              { info: 'BE/17 501 • 4th Gen Cock' },
+              { info: 'BE/17 502 • 4th Gen Hen' },
+              { info: 'BE/17 503 • 4th Gen Cock' },
+              { info: 'BE/17 504 • 4th Gen Hen' },
+              { info: 'BE/17 505 • 4th Gen Cock' },
+              { info: 'BE/17 506 • 4th Gen Hen' },
+              { info: 'BE/17 507 • 4th Gen Cock' },
+              { info: 'BE/17 508 • 4th Gen Hen' }
+            ],
+            g5: []
+          }
+        },
+        {
+          id: 'bird_6',
+          bredBy: 'محمود عوض',
+          origin: 'NL',
+          year: '25',
+          ring: '627',
+          gender: 'female',
+          color: 'Red Chequer',
+          details: 'High stamina hen',
+          notes: 'Test female pedigree',
+          pedigree: {
+            sire: { info: 'NL/22 905\nAce Cock • Sire' },
+            dam: { info: 'NL/22 932\nBreeder Hen • Dam' },
+            sireSire: { info: 'NL/19 601\nNL Grand Sire 1' },
+            sireDam: { info: 'NL/19 640\nNL Grand Dam 1' },
+            damSire: { info: 'NL/19 710\nNL Grand Sire 2' },
+            damDam: { info: 'NL/19 788\nNL Grand Dam 2' },
+            g4_0: { info: 'NL/17 601 • 4th Gen Cock' },
+            g4_1: { info: 'NL/17 602 • 4th Gen Hen' },
+            g4_2: { info: 'NL/17 603 • 4th Gen Cock' },
+            g4_3: { info: 'NL/17 604 • 4th Gen Hen' },
+            g4_4: { info: 'NL/17 605 • 4th Gen Cock' },
+            g4_5: { info: 'NL/17 606 • 4th Gen Hen' },
+            g4_6: { info: 'NL/17 607 • 4th Gen Cock' },
+            g4_7: { info: 'NL/17 608 • 4th Gen Hen' },
+            g4: [
+              { info: 'NL/17 601 • 4th Gen Cock' },
+              { info: 'NL/17 602 • 4th Gen Hen' },
+              { info: 'NL/17 603 • 4th Gen Cock' },
+              { info: 'NL/17 604 • 4th Gen Hen' },
+              { info: 'NL/17 605 • 4th Gen Cock' },
+              { info: 'NL/17 606 • 4th Gen Hen' },
+              { info: 'NL/17 607 • 4th Gen Cock' },
+              { info: 'NL/17 608 • 4th Gen Hen' }
+            ],
+            g5: []
+          }
+        }
+      ],
+      breeding: [
+        {
+          id: 'pair_1',
+          origin: 'EG',
+          year: '26',
+          ring: '701',
+          cock: 'EG/24 101',
+          hen: 'EG/25 204',
+          date: '2026-02-01',
+          notes: '2 eggs laid'
+        },
+        {
+          id: 'pair_2',
+          origin: 'EG',
+          year: '26',
+          ring: '702',
+          cock: 'NL/24 309',
+          hen: 'EG/26 418',
+          date: '2026-02-14',
+          notes: 'Strong youngster'
+        },
+        {
+          id: 'pair_3',
+          origin: 'NL',
+          year: '26',
+          ring: '703',
+          cock: 'EG/24 101',
+          hen: 'EG/26 418',
+          date: '2026-03-02',
+          notes: 'Active pair'
+        }
+      ],
+      feed: {
+        mixes: [
+          {
+            id: 'mix_heavy',
+            name: 'علّفة ثقيلة',
+            items: [
+              { id: 'f_1', kilo: '2 كيلو', name: 'ذرة صفراء' },
+              { id: 'f_2', kilo: '1 كيلو', name: 'فول' }
+            ]
+          },
+          {
+            id: 'mix_light',
+            name: 'علّفة خفيفة',
+            items: [
+              { id: 'f_3', kilo: '2 كيلو', name: 'شعير' },
+              { id: 'f_4', kilo: '1 كيلو', name: 'قمح' }
+            ]
+          }
+        ]
+      },
+      treatments: [
+        {
+          id: 'trt_1',
+          name: 'مضاد كنكر (ترايكوموناس)',
+          dosage: 'حسب النشرة (مثلاً قرص واحد أو 3 جم / لتر)',
+          usage: 'يقدم لمدة 3 إلى 5 أيام متتالية مع متابعة تقديم الفيتامينات والبروبيوتيك بعدها.'
+        }
+      ]
+    };
+
+    const ANCESTOR_SLOTS = [
+      { key: 'sire', gen: 2, label: 'الأب ♂', accent: 'blue' },
+      { key: 'dam', gen: 2, label: 'الأم ♀', accent: 'rose' },
+      { key: 'sireSire', gen: 3, label: 'أبو الأب ♂', accent: 'blue' },
+      { key: 'sireDam', gen: 3, label: 'أم الأب ♀', accent: 'rose' },
+      { key: 'damSire', gen: 3, label: 'أبو الأم ♂', accent: 'blue' },
+      { key: 'damDam', gen: 3, label: 'أم الأم ♀', accent: 'rose' },
+      { key: 'g4_0', gen: 4, label: 'أبو أبو الأب ♂', accent: 'blue' },
+      { key: 'g4_1', gen: 4, label: 'أم أبو الأب ♀', accent: 'rose' },
+      { key: 'g4_2', gen: 4, label: 'أبو أم الأب ♂', accent: 'blue' },
+      { key: 'g4_3', gen: 4, label: 'أم أم الأب ♀', accent: 'rose' },
+      { key: 'g4_4', gen: 4, label: 'أبو أبو الأم ♂', accent: 'blue' },
+      { key: 'g4_5', gen: 4, label: 'أم أبو الأم ♀', accent: 'rose' },
+      { key: 'g4_6', gen: 4, label: 'أبو أم الأم ♂', accent: 'blue' },
+      { key: 'g4_7', gen: 4, label: 'أم أم الأم ♀', accent: 'rose' },
+      { key: 'g5_0', gen: 5, label: 'أبو أبو أبو الأب ♂', accent: 'blue' },
+      { key: 'g5_1', gen: 5, label: 'أم أبو أبو الأب ♀', accent: 'rose' },
+      { key: 'g5_2', gen: 5, label: 'أبو أم أبو الأب ♂', accent: 'blue' },
+      { key: 'g5_3', gen: 5, label: 'أم أم أبو الأب ♀', accent: 'rose' },
+      { key: 'g5_4', gen: 5, label: 'أبو أبو أم الأب ♂', accent: 'blue' },
+      { key: 'g5_5', gen: 5, label: 'أم أبو أم الأب ♀', accent: 'rose' },
+      { key: 'g5_6', gen: 5, label: 'أبو أم أم الأب ♂', accent: 'blue' },
+      { key: 'g5_7', gen: 5, label: 'أم أم أم الأب ♀', accent: 'rose' },
+      { key: 'g5_8', gen: 5, label: 'أبو أبو أبو الأم ♂', accent: 'blue' },
+      { key: 'g5_9', gen: 5, label: 'أم أبو أبو الأم ♀', accent: 'rose' },
+      { key: 'g5_10', gen: 5, label: 'أبو أم أبو الأم ♂', accent: 'blue' },
+      { key: 'g5_11', gen: 5, label: 'أم أم أبو الأم ♀', accent: 'rose' },
+      { key: 'g5_12', gen: 5, label: 'أبو أبو أم الأم ♂', accent: 'blue' },
+      { key: 'g5_13', gen: 5, label: 'أم أبو أم الأم ♀', accent: 'rose' },
+      { key: 'g5_14', gen: 5, label: 'أبو أم أم الأم ♂', accent: 'blue' },
+      { key: 'g5_15', gen: 5, label: 'أم أم أم الأم ♀', accent: 'rose' }
+    ];
+
+    let appState = loadState();
+    let currentStockGender = 'male';
+    let activeSelectedPedigreeSlot = 'bird';
+    let pedigreePickedBoxes = {};
+    let isDrawingPedigreeBox = false;
+    let pedigreeDragStart = null;
+    let pedigreeDragCurrent = null;
+
+    const PEDIGREE_PICKER_SLOTS = [
+      { key: 'bird', label: 'الفرد (Bird)' },
+      ...ANCESTOR_SLOTS.map(s => ({ key: s.key, label: s.label }))
+    ];
+
+    function updateSelectedSlotBanner() {
+      const dropdown = document.getElementById('pedigreeSlotDropdown');
+      if (dropdown) {
+        dropdown.value = activeSelectedPedigreeSlot;
+      }
+    }
+
+    function setImportTextButtonState(isSuccess) {
+      const btn = document.getElementById('importTextBtn');
+      if (!btn) return;
+      if (isSuccess) {
+        btn.className = 'px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-extrabold hover:bg-emerald-400 transition-colors cursor-pointer';
+      } else {
+        btn.className = 'px-4 py-2 rounded-xl bg-amber-400 text-zinc-950 text-xs font-extrabold hover:bg-amber-300 transition-colors cursor-pointer';
+      }
+    }
+
+    function renderPedigreeSlotButtons() {
+      const dropdown = document.getElementById('pedigreeSlotDropdown');
+      if (!dropdown) return;
+      dropdown.innerHTML = PEDIGREE_PICKER_SLOTS.map(slot => {
+        const hasBox = Boolean(pedigreePickedBoxes[slot.key]);
+        return `<option value="${escapeHTML(slot.key)}">${escapeHTML(slot.label)}${hasBox ? ' ✓' : ''}</option>`;
+      }).join('');
+      updateSelectedSlotBanner();
+    }
+
+    function selectPedigreePickerSlot(slotKey) {
+      activeSelectedPedigreeSlot = slotKey;
+      setImportTextButtonState(false);
+      renderPedigreeSlotButtons();
+      redrawPedigreeSelectionOverlay();
+    }
+
+    function importSelectedBoxTextToTargetDetails() {
+      // Single-click immediate execution: marks active, extracts/copies text, writes to target field, and turns green.
+      setImportTextButtonState(true);
+
+      const box = pedigreePickedBoxes[activeSelectedPedigreeSlot];
+      const slotObj = PEDIGREE_PICKER_SLOTS.find(s => s.key === activeSelectedPedigreeSlot);
+      const slotLabel = slotObj ? slotObj.label : activeSelectedPedigreeSlot;
+      const boxCoordsText = box
+        ? `Selected Area (${Math.round(box.x * 100)}%, ${Math.round(box.y * 100)}% — ${Math.round(box.w * 100)}%×${Math.round(box.h * 100)}%)`
+        : `Imported (${slotLabel})`;
+
+      const targetEl = activeSelectedPedigreeSlot === 'bird'
+        ? document.getElementById('birdDetails')
+        : document.getElementById(`anc_${activeSelectedPedigreeSlot}_info`);
+
+      if (!targetEl) {
+        setImportTextButtonState(false);
+        showToast('تعذر العثور على خانة التفاصيل');
+        return;
+      }
+
+      const writeExtractedText = (extractedText) => {
+        const cleaned = String(extractedText || '').trim();
+        const finalPiece = cleaned || boxCoordsText;
+        const existingVal = targetEl.value.trim();
+        const nextVal = existingVal.includes(finalPiece)
+          ? existingVal
+          : (existingVal ? `${existingVal}\n${finalPiece}` : finalPiece);
+
+        targetEl.value = nextVal;
+        setImportTextButtonState(true);
+
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(cleaned || finalPiece).catch(() => {});
+          }
+        } catch (e) {}
+
+        showToast(cleaned ? `تم استخراج النص ونسخه إلى ${slotLabel}` : `تم نسخ التحديد إلى ${slotLabel}`);
+      };
+
+      const img = document.getElementById('pedigreeSourcePickerImg');
+      if (!box || !img || !img.naturalWidth || !img.naturalHeight) {
+        writeExtractedText('');
+        return;
+      }
+
+      try {
+        const cropCanvas = document.createElement('canvas');
+        const sx = Math.max(0, Math.floor(box.x * img.naturalWidth));
+        const sy = Math.max(0, Math.floor(box.y * img.naturalHeight));
+        const sw = Math.max(1, Math.floor(box.w * img.naturalWidth));
+        const sh = Math.max(1, Math.floor(box.h * img.naturalHeight));
+        cropCanvas.width = sw;
+        cropCanvas.height = sh;
+        const cropCtx = cropCanvas.getContext('2d');
+        cropCtx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        const runTesseract = () => {
+          if (!window.Tesseract || typeof window.Tesseract.recognize !== 'function') {
+            writeExtractedText('');
+            return;
+          }
+          window.Tesseract.recognize(cropCanvas.toDataURL('image/png'), 'ara+eng')
+            .then((res) => {
+              const txt = (res?.data?.text || '')
+                .split(/\r?\n/)
+                .map(line => line.trim())
+                .filter(Boolean)
+                .join('\n');
+              writeExtractedText(txt);
+            })
+            .catch(() => writeExtractedText(''));
+        };
+
+        if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+          runTesseract();
+        } else {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          script.onload = runTesseract;
+          script.onerror = () => writeExtractedText('');
+          document.head.appendChild(script);
+        }
+      } catch (err) {
+        console.error(err);
+        writeExtractedText('');
+      }
+    }
+
+    function applyBoxSelectionToForm(slotKey, box) {
+      const img = document.getElementById('pedigreeSourcePickerImg');
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      pedigreePickedBoxes[slotKey] = box;
+    }
+
+    function syncSelectionCanvasSize() {
+      const img = document.getElementById('pedigreeSourcePickerImg');
+      const canvas = document.getElementById('pedigreeSelectionOverlayCanvas');
+      if (!img || !canvas) return;
+      const rect = img.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width || img.clientWidth || 1));
+      const height = Math.max(1, Math.round(rect.height || img.clientHeight || 1));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      redrawPedigreeSelectionOverlay();
+    }
+
+    function getNormalizedPointerPos(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches?.[0] || e.changedTouches?.[0];
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
+      const w = Math.max(1, rect.width || canvas.width || 1);
+      const h = Math.max(1, rect.height || canvas.height || 1);
+      const x = Math.min(1, Math.max(0, (clientX - rect.left) / w));
+      const y = Math.min(1, Math.max(0, (clientY - rect.top) / h));
+      return { x, y };
+    }
+
+    function redrawPedigreeSelectionOverlay() {
+      const canvas = document.getElementById('pedigreeSelectionOverlayCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      Object.entries(pedigreePickedBoxes).forEach(([slotKey, box]) => {
+        if (!box) return;
+        const isActive = slotKey === activeSelectedPedigreeSlot;
+        const rx = box.x * canvas.width;
+        const ry = box.y * canvas.height;
+        const rw = box.w * canvas.width;
+        const rh = box.h * canvas.height;
+
+        ctx.save();
+        ctx.fillStyle = isActive ? 'rgba(212, 175, 55, 0.28)' : 'rgba(59, 130, 246, 0.16)';
+        ctx.strokeStyle = isActive ? '#f3d778' : '#60a5fa';
+        ctx.lineWidth = isActive ? 2.5 : 1.5;
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        const slotObj = PEDIGREE_PICKER_SLOTS.find(s => s.key === slotKey);
+        const tag = slotObj ? slotObj.label : slotKey;
+        ctx.font = 'bold 11px Inter, Arial, sans-serif';
+        const tagW = Math.min(canvas.width - rx - 4, ctx.measureText(tag).width + 10);
+        if (tagW > 12) {
+          ctx.fillStyle = isActive ? 'rgba(9, 9, 11, 0.85)' : 'rgba(15, 23, 42, 0.78)';
+          ctx.fillRect(rx, Math.max(0, ry - 18), tagW, 16);
+          ctx.fillStyle = isActive ? '#f3d778' : '#e2e8f0';
+          ctx.fillText(tag, rx + 5, Math.max(12, ry - 6));
+        }
+        ctx.restore();
+      });
+
+      if (isDrawingPedigreeBox && pedigreeDragStart && pedigreeDragCurrent) {
+        const x = Math.min(pedigreeDragStart.x, pedigreeDragCurrent.x) * canvas.width;
+        const y = Math.min(pedigreeDragStart.y, pedigreeDragCurrent.y) * canvas.height;
+        const w = Math.abs(pedigreeDragCurrent.x - pedigreeDragStart.x) * canvas.width;
+        const h = Math.abs(pedigreeDragCurrent.y - pedigreeDragStart.y) * canvas.height;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(243, 215, 120, 0.25)';
+        ctx.strokeStyle = '#f3d778';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 3]);
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+        ctx.restore();
+      }
+    }
+
+    function bindPedigreeSelectionEvents() {
+      const canvas = document.getElementById('pedigreeSelectionOverlayCanvas');
+      if (!canvas || canvas.dataset.bound === '1') return;
+      canvas.dataset.bound = '1';
+
+      const onStart = (e) => {
+        e.preventDefault();
+        isDrawingPedigreeBox = true;
+        pedigreeDragStart = getNormalizedPointerPos(e, canvas);
+        pedigreeDragCurrent = { ...pedigreeDragStart };
+        redrawPedigreeSelectionOverlay();
+      };
+
+      const onMove = (e) => {
+        if (!isDrawingPedigreeBox) return;
+        e.preventDefault();
+        pedigreeDragCurrent = getNormalizedPointerPos(e, canvas);
+        redrawPedigreeSelectionOverlay();
+      };
+
+      const onEnd = (e) => {
+        if (!isDrawingPedigreeBox) return;
+        e.preventDefault();
+        pedigreeDragCurrent = getNormalizedPointerPos(e, canvas);
+        isDrawingPedigreeBox = false;
+
+        const x = Math.min(pedigreeDragStart.x, pedigreeDragCurrent.x);
+        const y = Math.min(pedigreeDragStart.y, pedigreeDragCurrent.y);
+        const w = Math.abs(pedigreeDragCurrent.x - pedigreeDragStart.x);
+        const h = Math.abs(pedigreeDragCurrent.y - pedigreeDragStart.y);
+
+        if (w > 0.015 && h > 0.015) {
+          const box = { x, y, w, h };
+          pedigreePickedBoxes[activeSelectedPedigreeSlot] = box;
+          applyBoxSelectionToForm(activeSelectedPedigreeSlot, box);
+          renderPedigreeSlotButtons();
+          showToast(`تم تحديد ${activeSelectedPedigreeSlot}`);
+        }
+        pedigreeDragStart = null;
+        pedigreeDragCurrent = null;
+        redrawPedigreeSelectionOverlay();
+      };
+
+      canvas.addEventListener('mousedown', onStart);
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      canvas.addEventListener('touchstart', onStart, { passive: false });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd, { passive: false });
+      window.addEventListener('resize', syncSelectionCanvasSize);
+    }
+
+    function handlePedigreeImagePick(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('pedigreeSourcePickerImg');
+        const box = document.getElementById('pedigreeImageSelectorBox');
+        if (!img || !box) return;
+        pedigreePickedBoxes = {};
+        activeSelectedPedigreeSlot = 'bird';
+        setImportTextButtonState(false);
+        renderPedigreeSlotButtons();
+        bindPedigreeSelectionEvents();
+        img.onload = () => {
+          box.classList.remove('hidden');
+          box.classList.add('flex');
+          syncSelectionCanvasSize();
+        };
+        img.src = String(e.target?.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        let mixes = [];
+        if (Array.isArray(parsed.feed?.mixes) && parsed.feed.mixes.length > 0) {
+          mixes = parsed.feed.mixes.map((m, idx) => ({
+            id: m.id || ('mix_' + idx),
+            name: m.name || `علّفة ${idx + 1}`,
+            items: Array.isArray(m.items) ? m.items.map((it, i) => ({
+              id: it.id || (`item_${idx}_${i}`),
+              kilo: it.kilo || '',
+              name: it.name || ''
+            })) : []
+          }));
+        } else {
+          const splitTextToItems = (txt) => String(txt || '')
+            .split(/[\n+]+/)
+            .map(s => s.trim())
+            .filter(Boolean)
+            .map((part, idx) => ({ id: 'mig_' + Date.now() + '_' + idx, kilo: '', name: part }));
+
+          mixes = [
+            {
+              id: 'mix_heavy',
+              name: parsed.feed?.heavyName || 'علّفة ثقيلة',
+              items: splitTextToItems(parsed.feed?.heavy)
+            },
+            {
+              id: 'mix_light',
+              name: parsed.feed?.lightName || 'علّفة خفيفة',
+              items: splitTextToItems(parsed.feed?.light)
+            }
+          ];
+        }
+        return {
+          stock: Array.isArray(parsed.stock) ? parsed.stock : JSON.parse(JSON.stringify(DEFAULT_STATE.stock)),
+          breeding: Array.isArray(parsed.breeding) ? parsed.breeding : [],
+          feed: { mixes },
+          treatments: Array.isArray(parsed.treatments) ? parsed.treatments : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error(e);
+      }
+      updateCounts();
+      scheduleAutoBackupPrompt();
+    }
+
+    function scheduleAutoBackupPrompt() {
+      clearTimeout(window.__autoBackupPromptTimer);
+      window.__autoBackupPromptTimer = setTimeout(() => {
+        const modal = document.getElementById('autoBackupPromptModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+        }
+      }, 450);
+    }
+
+    function closeAutoBackupPromptModal() {
+      const modal = document.getElementById('autoBackupPromptModal');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function triggerExportOnlyFromPrompt() {
+      exportBackupJSON();
+      closeAutoBackupPromptModal();
+    }
+
+    function triggerExportAndOpenDrive() {
+      exportBackupJSON();
+      closeAutoBackupPromptModal();
+      window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openView(viewId) {
+      const views = ['homeView', 'stockHomeView', 'stockListView', 'birdDetailView', 'breedingView', 'feedView', 'treatmentsView'];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+
+      if (viewId === 'homeView' || viewId === 'stockHomeView') updateCounts();
+      if (viewId === 'breedingView') {
+        const searchEl = document.getElementById('breedingSearchInput');
+        if (searchEl) searchEl.value = '';
+        renderBreedingList();
+      }
+      if (viewId === 'feedView') loadFeedEditor();
+      if (viewId === 'treatmentsView') renderTreatmentsList();
+    }
+
+    function updateCounts() {
+      const cocksCount = appState.stock.filter(b => b.gender === 'male').length;
+      const hensCount = appState.stock.filter(b => b.gender === 'female').length;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+
+      setText('homeStockCount', appState.stock.length);
+      setText('homeBreedingCount', appState.breeding.length);
+      setText('homeTreatmentsCount', appState.treatments.length);
+      setText('cocksBadge', cocksCount);
+      setText('hensBadge', hensCount);
+    }
+
+    function parseCombinedRing(rawRing = '', explicitYear = '', explicitOrigin = '') {
+      let origin = String(explicitOrigin || '').trim().toUpperCase();
+      let year = String(explicitYear || '').trim();
+      let number = String(rawRing || '').trim();
+
+      if (!origin && !year && number) {
+        const match = number.match(/^([A-Za-z]+)[\/\-](\d{2,4})[\s\-]+(.+)$/);
+        if (match) {
+          origin = match[1].toUpperCase();
+          year = match[2];
+          number = match[3].trim();
+        }
+      }
+      return { origin, year, number };
+    }
+
+    function buildFullRingDisplay(birdOrRing, fallbackYear = '', fallbackOrigin = '') {
+      if (typeof birdOrRing === 'object' && birdOrRing !== null) {
+        const p = parseCombinedRing(birdOrRing.ring || '', birdOrRing.year || '', birdOrRing.origin || '');
+        const prefix = [p.origin, p.year].filter(Boolean).join('/');
+        const combined = [prefix, p.number].filter(Boolean).join(' ');
+        return { ...p, combined };
+      }
+      const p = parseCombinedRing(birdOrRing, fallbackYear, fallbackOrigin);
+      const prefix = [p.origin, p.year].filter(Boolean).join('/');
+      const combined = [prefix, p.number].filter(Boolean).join(' ');
+      return { ...p, combined };
+    }
+
+    function formatColoredRingParts(birdOrRing, fallbackYear = '', fallbackOrigin = '') {
+      const info = buildFullRingDisplay(birdOrRing, fallbackYear, fallbackOrigin);
+      const prefixPart = [info.origin, info.year].filter(Boolean).join('/');
+      const redHtml = prefixPart ? `<span class="text-red-500 font-extrabold">${escapeHTML(prefixPart)}</span>` : '';
+      const numHtml = info.number ? `<span class="text-white font-bold">${escapeHTML(info.number)}</span>` : '';
+      return `${redHtml} ${numHtml}`.trim();
+    }
+
+    function buildAncestorInputCard(slot) {
+      const borderClass = slot.accent === 'blue' ? 'border-blue-500/35' : 'border-rose-500/35';
+      const labelClass = slot.accent === 'blue' ? 'text-blue-400' : 'text-rose-400';
+      return `
+        <div class="bg-charcoal border ${borderClass} rounded-xl p-2.5 flex flex-col gap-1.5">
+          <div class="text-xs font-extrabold ${labelClass}" dir="rtl">${escapeHTML(slot.label)}</div>
+          <textarea
+            id="anc_${slot.key}_info"
+            rows="2"
+            placeholder="Details..."
+            class="w-full bg-obsidian border border-gold/20 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-gold leading-relaxed"
+          ></textarea>
+        </div>
+      `;
+    }
+
+    function initAncestorFormFields() {
+      const g2El = document.getElementById('gen2AncestorInputs');
+      const g3El = document.getElementById('gen3AncestorInputs');
+      const g4El = document.getElementById('gen4AncestorInputs');
+      const g5El = document.getElementById('gen5AncestorInputs');
+      if (g2El) g2El.innerHTML = ANCESTOR_SLOTS.filter(s => s.gen === 2).map(buildAncestorInputCard).join('');
+      if (g3El) g3El.innerHTML = ANCESTOR_SLOTS.filter(s => s.gen === 3).map(buildAncestorInputCard).join('');
+      if (g4El) g4El.innerHTML = ANCESTOR_SLOTS.filter(s => s.gen === 4).map(buildAncestorInputCard).join('');
+      if (g5El) g5El.innerHTML = ANCESTOR_SLOTS.filter(s => s.gen === 5).map(buildAncestorInputCard).join('');
+    }
+
+    function normalizeAncestorEntry(val) {
+      if (!val) return { info: '' };
+      if (typeof val === 'string') return { info: val.trim() };
+      const combined = [
+        String(val.ring || '').trim(),
+        String(val.title || '').trim(),
+        String(val.info || '').trim()
+      ].filter(Boolean).join('\n');
+      return { info: combined };
+    }
+
+    function populateAncestorInputs(pedigree = {}) {
+      initAncestorFormFields();
+      const g4Arr = Array.isArray(pedigree.g4) ? pedigree.g4 : [];
+      const g5Arr = Array.isArray(pedigree.g5) ? pedigree.g5 : [];
+
+      ANCESTOR_SLOTS.forEach((slot) => {
+        let raw = null;
+        if (slot.key.startsWith('g4_')) {
+          raw = pedigree[slot.key] || g4Arr[Number(slot.key.split('_')[1])];
+        } else if (slot.key.startsWith('g5_')) {
+          raw = pedigree[slot.key] || g5Arr[Number(slot.key.split('_')[1])];
+        } else {
+          raw = pedigree[slot.key];
+        }
+        const entry = normalizeAncestorEntry(raw);
+        const iEl = document.getElementById(`anc_${slot.key}_info`);
+        if (iEl) iEl.value = entry.info;
+      });
+    }
+
+    function collectAncestorInputs() {
+      const result = { g4: [], g5: [] };
+      ANCESTOR_SLOTS.forEach((slot) => {
+        const entry = {
+          info: (document.getElementById(`anc_${slot.key}_info`)?.value || '').trim()
+        };
+        result[slot.key] = entry;
+        if (slot.gen === 4) result.g4.push(entry);
+        if (slot.gen === 5) result.g5.push(entry);
+      });
+      return result;
+    }
+
+    function openStockCategoryPage(gender) {
+      currentStockGender = gender === 'female' ? 'female' : 'male';
+      const titleEl = document.getElementById('stockListTitle');
+      if (titleEl) {
+        titleEl.textContent = currentStockGender === 'male' ? 'COCKS / الذكور' : 'HENS / الإناث';
+      }
+      const searchEl = document.getElementById('stockSearchInput');
+      if (searchEl) searchEl.value = '';
+      openView('stockListView');
+      renderStockList();
+    }
+
+    function renderStockList() {
+      const container = document.getElementById('stockListContainer');
+      const query = (document.getElementById('stockSearchInput')?.value || '').trim().toLowerCase();
+      if (!container) return;
+
+      const filtered = appState.stock
+        .filter(b => b.gender === currentStockGender)
+        .filter(b => {
+          if (!query) return true;
+          return (
+            String(b.ring || '').toLowerCase().includes(query) ||
+            String(b.year || '').toLowerCase().includes(query) ||
+            String(b.origin || '').toLowerCase().includes(query)
+          );
+        })
+        .sort((a, b) => String(a.ring || '').localeCompare(String(b.ring || '')));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-6 text-center text-zinc-400 text-sm">
+            No birds found in this list. Click "+ Add" to add one.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(bird => {
+        return `
+          <div class="bg-charcoal border border-gold/30 hover:border-gold/75 rounded-2xl px-3.5 py-3 shadow-lg transition flex items-center justify-between gap-2">
+            <div onclick="viewStockDetails('${escapeHTML(bird.id)}')" class="cursor-pointer flex-1 min-w-0 flex flex-col gap-1">
+              <span class="font-sans text-lg sm:text-xl font-bold tracking-wider whitespace-nowrap">
+                ${formatColoredRingParts(bird)}
+              </span>
+              ${bird.bredBy ? `<span class="text-xs text-goldLight font-semibold whitespace-nowrap" dir="rtl">فرخ ${escapeHTML(bird.bredBy)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openBirdPedigreeImageModal('${escapeHTML(bird.id)}')" class="px-2 py-1 rounded-lg bg-gold/20 hover:bg-gold/35 border border-gold/60 text-[10px] text-goldLight font-bold cursor-pointer whitespace-nowrap">
+                Pedigree • PDF
+              </button>
+              <button type="button" aria-label="Edit" title="Edit" onclick="openEditBirdModal('${escapeHTML(bird.id)}')" class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/30 text-goldLight cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                </svg>
+              </button>
+              <button type="button" aria-label="Delete" title="Delete" onclick="deleteBird('${escapeHTML(bird.id)}')" class="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-200 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAncestorDetailBlock(label, mark, entry) {
+      const text = (entry?.info || '').trim();
+      return `
+        <div class="bg-obsidian/90 border border-gold/25 rounded-xl p-3 flex flex-col gap-1">
+          <div class="flex items-center justify-between text-xs font-bold text-goldLight">
+            <span>${escapeHTML(label)}</span>
+            <span>${escapeHTML(mark)}</span>
+          </div>
+          <div class="text-xs text-zinc-200 whitespace-pre-line">${text ? escapeHTML(text) : '<span class="text-zinc-500">—</span>'}</div>
+        </div>
+      `;
+    }
+
+    function viewStockDetails(birdId) {
+      const bird = appState.stock.find(b => b.id === birdId);
+      if (!bird) return;
+
+      currentStockGender = bird.gender;
+      const ringInfo = buildFullRingDisplay(bird);
+      const p = bird.pedigree || {};
+
+      const sire = getAncestorEntryByKey(p, 'sire');
+      const dam = getAncestorEntryByKey(p, 'dam');
+      const sireSire = getAncestorEntryByKey(p, 'sireSire');
+      const sireDam = getAncestorEntryByKey(p, 'sireDam');
+      const damSire = getAncestorEntryByKey(p, 'damSire');
+      const damDam = getAncestorEntryByKey(p, 'damDam');
+
+      const g4Html = Array.from({ length: 8 }, (_, idx) => {
+        const g4Entry = getAncestorEntryByKey(p, `g4_${idx}`);
+        const slotObj = ANCESTOR_SLOTS.find(s => s.key === `g4_${idx}`);
+        const mark = idx % 2 === 0 ? '♂' : '♀';
+        return renderAncestorDetailBlock(slotObj ? slotObj.label : `الجيل الرابع ${idx + 1}`, mark, g4Entry);
+      }).join('');
+
+      const g5Html = Array.from({ length: 16 }, (_, idx) => {
+        const g5Entry = getAncestorEntryByKey(p, `g5_${idx}`);
+        const slotObj = ANCESTOR_SLOTS.find(s => s.key === `g5_${idx}`);
+        const mark = idx % 2 === 0 ? '♂' : '♀';
+        return renderAncestorDetailBlock(slotObj ? slotObj.label : `الجيل الخامس ${idx + 1}`, mark, g5Entry);
+      }).join('');
+
+      document.getElementById('detailPedigreeBtn').onclick = () => openBirdPedigreeImageModal(bird.id);
+      document.getElementById('editBirdBtn').onclick = () => openEditBirdModal(bird.id);
+      document.getElementById('deleteBirdBtn').onclick = () => deleteBird(bird.id, true);
+
+      document.getElementById('birdDetailContent').innerHTML = `
+        <div class="bg-charcoal border border-gold/35 rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 border-b border-gold/20 pb-3">
+            <div class="text-xl sm:text-2xl font-extrabold whitespace-nowrap">${formatColoredRingParts(bird)}</div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/20 text-goldLight border border-gold/40">
+              ${bird.gender === 'male' ? '♂' : '♀'}
+            </span>
+          </div>
+          ${bird.bredBy ? `<div class="text-sm text-goldLight font-semibold whitespace-nowrap" dir="rtl">فرخ ${escapeHTML(bird.bredBy)}</div>` : ''}
+          ${bird.color ? `<div class="text-sm text-zinc-200">Color: ${escapeHTML(bird.color)}</div>` : ''}
+          ${bird.details ? `<div class="text-sm text-zinc-300 whitespace-pre-line">${escapeHTML(bird.details)}</div>` : ''}
+          ${bird.notes ? `<div class="text-xs text-zinc-400 whitespace-pre-line">${escapeHTML(bird.notes)}</div>` : ''}
+        </div>
+
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 flex flex-col gap-3">
+          <h3 class="text-sm font-bold text-goldLight">Parents (الأب والأم)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${renderAncestorDetailBlock('Father / الأب', '♂', sire)}
+            ${renderAncestorDetailBlock('Mother / الأم', '♀', dam)}
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 flex flex-col gap-3">
+          <h3 class="text-sm font-bold text-goldLight">Grandparents (الجدود)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${renderAncestorDetailBlock('Paternal Grandfather', '♂', sireSire)}
+            ${renderAncestorDetailBlock('Paternal Grandmother', '♀', sireDam)}
+            ${renderAncestorDetailBlock('Maternal Grandfather', '♂', damSire)}
+            ${renderAncestorDetailBlock('Maternal Grandmother', '♀', damDam)}
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 flex flex-col gap-3">
+          <h3 class="text-sm font-bold text-goldLight">Generation 4 (الجيل الرابع)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${g4Html}
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 flex flex-col gap-3">
+          <h3 class="text-sm font-bold text-goldLight">الجيل الخامس</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${g5Html}
+          </div>
+        </div>
+      `;
+
+      openView('birdDetailView');
+    }
+
+    function updateLiveRingPreview() {
+      const origin = (document.getElementById('birdOrigin')?.value || '').trim().toUpperCase();
+      const year = (document.getElementById('birdYear')?.value || '').trim();
+      const number = (document.getElementById('birdRing')?.value || '').trim();
+      const previewEl = document.getElementById('liveRingPreview');
+      if (!previewEl) return;
+
+      if (!origin && !year && !number) {
+        previewEl.innerHTML = `<span class="text-zinc-500 text-sm">—</span>`;
+        return;
+      }
+      previewEl.innerHTML = formatColoredRingParts({ origin, year, ring: number });
+    }
+
+    function openAddBirdModal(defaultGender = 'male') {
+      document.getElementById('birdModalTitle').textContent = 'Add Bird & Pedigree';
+      document.getElementById('birdEditId').value = '';
+      document.getElementById('birdForm').reset();
+      document.getElementById('birdGender').value = defaultGender;
+      populateAncestorInputs({});
+      updateLiveRingPreview();
+      document.getElementById('birdModal').classList.remove('hidden');
+    }
+
+    function openEditBirdModal(birdId) {
+      const bird = appState.stock.find(b => b.id === birdId);
+      if (!bird) return;
+      const ringInfo = buildFullRingDisplay(bird);
+
+      document.getElementById('birdModalTitle').textContent = 'Edit Bird & Pedigree';
+      document.getElementById('birdEditId').value = bird.id;
+      document.getElementById('birdBredBy').value = bird.bredBy || '';
+      document.getElementById('birdOrigin').value = ringInfo.origin || '';
+      document.getElementById('birdYear').value = ringInfo.year || '';
+      document.getElementById('birdRing').value = ringInfo.number || '';
+      document.getElementById('birdGender').value = bird.gender || 'male';
+      document.getElementById('birdColor').value = bird.color || '';
+      document.getElementById('birdDetails').value = bird.details || '';
+      document.getElementById('birdNotes').value = bird.notes || '';
+      populateAncestorInputs(bird.pedigree || {});
+      updateLiveRingPreview();
+      document.getElementById('birdModal').classList.remove('hidden');
+    }
+
+    function closeBirdModal() {
+      document.getElementById('birdModal').classList.add('hidden');
+    }
+
+    function handleBirdSubmit(event) {
+      event.preventDefault();
+      try {
+        const editId = document.getElementById('birdEditId').value.trim();
+        const bredByInput = (document.getElementById('birdBredBy')?.value || '').trim();
+        const rawRingInput = document.getElementById('birdRing').value.trim();
+        const rawYearInput = document.getElementById('birdYear').value.trim();
+        const rawOriginInput = document.getElementById('birdOrigin').value.trim().toUpperCase();
+
+        const parsedRing = parseCombinedRing(rawRingInput, rawYearInput, rawOriginInput);
+        const birdObj = {
+          id: editId || ('bird_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          bredBy: bredByInput,
+          origin: parsedRing.origin,
+          year: parsedRing.year,
+          ring: parsedRing.number || rawRingInput,
+          gender: document.getElementById('birdGender').value,
+          color: document.getElementById('birdColor').value.trim(),
+          details: document.getElementById('birdDetails').value.trim(),
+          notes: document.getElementById('birdNotes').value.trim(),
+          pedigree: collectAncestorInputs()
+        };
+
+        if (editId) {
+          const idx = appState.stock.findIndex(b => b.id === editId);
+          if (idx !== -1) appState.stock[idx] = birdObj;
+        } else {
+          appState.stock.push(birdObj);
+        }
+
+        saveState();
+        closeBirdModal();
+        currentStockGender = birdObj.gender;
+        openStockCategoryPage(birdObj.gender);
+        showToast('Bird saved successfully.');
+      } catch (err) {
+        console.error(err);
+        showToast('Error saving bird.');
+      }
+    }
+
+    function deleteBird(birdId, returnToList = false) {
+      appState.stock = appState.stock.filter(b => b.id !== birdId);
+      saveState();
+      if (returnToList) {
+        openStockCategoryPage(currentStockGender);
+      } else {
+        renderStockList();
+      }
+      showToast('Bird deleted.');
+    }
+
+    function renderBreedingList() {
+      const container = document.getElementById('breedingListContainer');
+      if (!container) return;
+
+      const query = (document.getElementById('breedingSearchInput')?.value || '').trim().toLowerCase();
+      const filteredPairs = appState.breeding.filter(pair => {
+        if (!query) return true;
+        const parsedRing = parseCombinedRing(pair.ring || '', pair.year || '', pair.origin || '');
+        const ringNum = String(parsedRing.number || pair.ring || '').toLowerCase();
+        const fullRing = String(buildFullRingDisplay(pair).combined || '').toLowerCase();
+        return ringNum.includes(query) || fullRing.includes(query);
+      });
+
+      if (filteredPairs.length === 0) {
+        container.innerHTML = `
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-6 text-center text-zinc-400 text-sm">
+            No breeding pairs found.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredPairs.map(pair => {
+        const ringHtml = formatColoredRingParts(pair) || escapeHTML(pair.ring || '');
+        return `
+          <div class="bg-charcoal border border-gold/30 hover:border-gold/75 rounded-2xl px-4 py-3 flex flex-col gap-2">
+            <button type="button" onclick="togglePairParents('${escapeHTML(pair.id)}')" class="w-full text-base sm:text-lg font-bold tracking-wider text-white hover:text-goldLight text-left cursor-pointer whitespace-nowrap">
+              ${ringHtml}
+            </button>
+            <div id="pairParentsBox_${escapeHTML(pair.id)}" class="hidden border-t border-gold/20 pt-2.5 text-xs text-zinc-200 flex flex-col gap-2.5" dir="rtl">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div><strong class="text-goldLight">الأب:</strong> ${escapeHTML(pair.cock || '—')}</div>
+                  <span class="text-zinc-400">إنتاج ${escapeHTML(findStockBirdByRingText(pair.cock)?.bredBy || 'محمود عواض')}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div><strong class="text-goldLight">الأم:</strong> ${escapeHTML(pair.hen || '—')}</div>
+                  <span class="text-zinc-400">إنتاج ${escapeHTML(findStockBirdByRingText(pair.hen)?.bredBy || 'محمود عواض')}</span>
+                </div>
+                ${pair.notes ? `<div class="whitespace-pre-line"><strong class="text-goldLight">التفاصيل:</strong> ${escapeHTML(pair.notes)}</div>` : ''}
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-gold/15" dir="ltr">
+                <button type="button" onclick="openPairPedigreeImageModal('${escapeHTML(pair.id)}')" class="px-2.5 py-1 rounded-lg bg-gold/20 hover:bg-gold/35 border border-gold/60 text-[11px] text-goldLight font-bold cursor-pointer whitespace-nowrap">
+                  Pedigree • PDF
+                </button>
+                <button type="button" aria-label="Edit" title="Edit" onclick="openEditPairModal('${escapeHTML(pair.id)}')" class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/30 text-goldLight cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                  </svg>
+                </button>
+                <button type="button" aria-label="Delete" title="Delete" onclick="deletePair('${escapeHTML(pair.id)}')" class="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-200 cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePairParents(pairId) {
+      const box = document.getElementById(`pairParentsBox_${pairId}`);
+      if (!box) return;
+      const shouldOpen = box.classList.contains('hidden');
+      document.querySelectorAll('[id^="pairParentsBox_"]').forEach((otherBox) => {
+        if (otherBox !== box) {
+          otherBox.classList.add('hidden');
+        }
+      });
+      box.classList.toggle('hidden', !shouldOpen);
+    }
+
+    function findMatchingBirdForPair(pair) {
+      if (!pair) return null;
+      const target = String(pair.cock || '').trim().toLowerCase();
+      return appState.stock.find(b => {
+        const full = buildFullRingDisplay(b).combined.toLowerCase();
+        const r = String(b.ring || '').trim().toLowerCase();
+        return target && (full === target || r === target || full.includes(target));
+      }) || appState.stock[0] || null;
+    }
+
+    function getAncestorEntryByKey(pedigree = {}, slotKey = '') {
+      const p = pedigree || {};
+      const g4Arr = Array.isArray(p.g4) ? p.g4 : [];
+      const g5Arr = Array.isArray(p.g5) ? p.g5 : [];
+      if (slotKey.startsWith('g4_')) {
+        return normalizeAncestorEntry(p[slotKey] || g4Arr[Number(slotKey.split('_')[1])]);
+      }
+      if (slotKey.startsWith('g5_')) {
+        return normalizeAncestorEntry(p[slotKey] || g5Arr[Number(slotKey.split('_')[1])]);
+      }
+      return normalizeAncestorEntry(p[slotKey]);
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split(/\n+/);
+      const out = [];
+      for (const para of paragraphs) {
+        const clean = para.trim();
+        if (!clean) continue;
+        const words = clean.split(/\s+/);
+        let current = '';
+        for (const w of words) {
+          const candidate = current ? `${current} ${w}` : w;
+          if (ctx.measureText(candidate).width <= maxWidth || !current) {
+            current = candidate;
+          } else {
+            out.push(current);
+            current = w;
+          }
+        }
+        if (current) out.push(current);
+      }
+      return out;
+    }
+
+    function drawPedigreeBoxOnCanvas(ctx, x, y, w, h, title, bodyText, sexMark = '♂', sexColor = '#1d4ed8') {
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#3f3f46';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+
+      ctx.font = 'bold 13px Inter, Arial, sans-serif';
+      const titleLines = wrapCanvasLines(ctx, title || '', w - 30);
+      const firstLine = titleLines[0] || '';
+
+      if (firstLine) {
+        const prefixMatch = firstLine.match(/^([A-Za-z]{1,6}[\/\-]\d{2,4})\s+(.+)$/);
+        if (prefixMatch) {
+          ctx.fillStyle = '#dc2626';
+          ctx.fillText(prefixMatch[1], x + 8, y + 17);
+          const prefixW = ctx.measureText(prefixMatch[1] + ' ').width;
+          ctx.fillStyle = '#111827';
+          ctx.fillText(prefixMatch[2], x + 8 + prefixW, y + 17);
+        } else {
+          ctx.fillStyle = '#111827';
+          ctx.fillText(firstLine, x + 8, y + 17);
+        }
+      }
+
+      ctx.fillStyle = sexColor;
+      ctx.font = 'bold 14px Inter, Arial, sans-serif';
+      ctx.fillText(sexMark, x + w - 20, y + 17);
+
+      ctx.strokeStyle = '#e4e4e7';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y + 23);
+      ctx.lineTo(x + w - 6, y + 23);
+      ctx.stroke();
+
+      ctx.fillStyle = '#18181b';
+      ctx.font = '11.5px Inter, Arial, sans-serif';
+      const lines = wrapCanvasLines(ctx, bodyText || '', w - 16);
+      let cy = y + 37;
+      for (const ln of lines) {
+        if (cy > y + h - 8) break;
+        ctx.fillText(ln, x + 8, cy);
+        cy += 14;
+      }
+    }
+
+    function drawRedConnectorLine(ctx, x1, y1, x2, y2) {
+      ctx.save();
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 1.8;
+      const midX = (x1 + x2) / 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(midX, y1);
+      ctx.lineTo(midX, y2);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function splitRingAndDetails(rawText) {
+      const lines = String(rawText || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+      return {
+        ringTitle: lines[0] || '',
+        detailsBody: lines.slice(1).join('\n')
+      };
+    }
+
+    function formatProductionByLine(rawBredBy) {
+      const cleaned = String(rawBredBy || '').trim();
+      if (!cleaned) return '';
+      if (/^production\s+by\b/i.test(cleaned)) {
+        return cleaned.replace(/^production\s+by\s*/i, 'Production by ');
+      }
+      const normalized = cleaned
+        .replace(/^(?:إنتاج|انتاج|فرخ)\s*[:\-]?\s*/i, '')
+        .trim();
+      if (!normalized || normalized === 'محمود عوض') {
+        return 'Production by Mahmoud Awad';
+      }
+      return `Production by ${normalized}`;
+    }
+
+    // Finds a matching bird record in stock by ring number or combined origin/year/ring
+    function findStockBirdByRingText(ringText) {
+      const cleaned = String(ringText || '').trim().toLowerCase();
+      if (!cleaned) return null;
+      const firstLine = cleaned.split(/\n+/)[0].trim();
+      return appState.stock.find(b => {
+        const full = buildFullRingDisplay(b).combined.trim().toLowerCase();
+        const r = String(b.ring || '').trim().toLowerCase();
+        return (
+          (full && (full === cleaned || full === firstLine)) ||
+          (r && (r === cleaned || r === firstLine)) ||
+          (full && firstLine && full.includes(firstLine))
+        );
+      }) || null;
+    }
+
+    // Merges a parent's own pedigree tree into a target sub-tree (sire -> g3/g4/g5 or dam -> g3/g4/g5)
+    function mergeParentPedigreeIntoTarget(targetPedigree, parentBird, side) {
+      if (!parentBird || !parentBird.pedigree) return;
+      const pp = parentBird.pedigree;
+      const parentRing = buildFullRingDisplay(parentBird).combined || parentBird.ring || '';
+      const parentDetails = [
+        parentRing,
+        parentBird.color || '',
+        formatProductionByLine(parentBird.bredBy),
+        parentBird.details || ''
+      ].filter(Boolean).join('\n');
+
+      const setSlotIfEmpty = (slotKey, valObj) => {
+        const existing = getAncestorEntryByKey(targetPedigree, slotKey);
+        const incomingText = normalizeAncestorEntry(valObj).info;
+        if (!existing.info && incomingText) {
+          targetPedigree[slotKey] = { info: incomingText };
+        }
+      };
+
+      if (side === 'sire') {
+        setSlotIfEmpty('sire', { info: parentDetails });
+        const pSire = getAncestorEntryByKey(pp, 'sire');
+        const pDam = getAncestorEntryByKey(pp, 'dam');
+        setSlotIfEmpty('sireSire', pSire);
+        setSlotIfEmpty('sireDam', pDam);
+
+        const g3Map = [
+          { src: 'sireSire', dst: 'g4_0' },
+          { src: 'sireDam', dst: 'g4_1' },
+          { src: 'damSire', dst: 'g4_2' },
+          { src: 'damDam', dst: 'g4_3' }
+        ];
+        g3Map.forEach(({ src, dst }) => {
+          setSlotIfEmpty(dst, getAncestorEntryByKey(pp, src));
+        });
+
+        for (let i = 0; i < 8; i++) {
+          setSlotIfEmpty(`g5_${i}`, getAncestorEntryByKey(pp, `g4_${i}`));
+        }
+      } else if (side === 'dam') {
+        setSlotIfEmpty('dam', { info: parentDetails });
+        const pSire = getAncestorEntryByKey(pp, 'sire');
+        const pDam = getAncestorEntryByKey(pp, 'dam');
+        setSlotIfEmpty('damSire', pSire);
+        setSlotIfEmpty('damDam', pDam);
+
+        const g3Map = [
+          { src: 'sireSire', dst: 'g4_4' },
+          { src: 'sireDam', dst: 'g4_5' },
+          { src: 'damSire', dst: 'g4_6' },
+          { src: 'damDam', dst: 'g4_7' }
+        ];
+        g3Map.forEach(({ src, dst }) => {
+          setSlotIfEmpty(dst, getAncestorEntryByKey(pp, src));
+        });
+
+        for (let i = 0; i < 8; i++) {
+          setSlotIfEmpty(`g5_${8 + i}`, getAncestorEntryByKey(pp, `g4_${i}`));
+        }
+      }
+    }
+
+    // Builds an effective bird object with linked stock pedigree trees for sire and dam
+    function resolveBirdWithLinkedParents(bird) {
+      const basePedigree = JSON.parse(JSON.stringify(bird?.pedigree || {}));
+      const sireEntry = getAncestorEntryByKey(basePedigree, 'sire');
+      const damEntry = getAncestorEntryByKey(basePedigree, 'dam');
+
+      const matchedSire = findStockBirdByRingText(sireEntry.info);
+      const matchedDam = findStockBirdByRingText(damEntry.info);
+
+      if (matchedSire && matchedSire.id !== bird?.id) {
+        mergeParentPedigreeIntoTarget(basePedigree, matchedSire, 'sire');
+      }
+      if (matchedDam && matchedDam.id !== bird?.id) {
+        mergeParentPedigreeIntoTarget(basePedigree, matchedDam, 'dam');
+      }
+
+      return {
+        ...(bird || {}),
+        pedigree: basePedigree
+      };
+    }
+
+    function buildPedigreeTreeImageDataUrl(rawBird, overrideMeta = {}) {
+      const bird = resolveBirdWithLinkedParents(rawBird);
+      const p = bird?.pedigree || {};
+      const ringInfo = buildFullRingDisplay(bird || {});
+      const ringLabel = overrideMeta.ringOverride || ringInfo.combined || bird?.ring || '';
+      const sexMark = bird?.gender === 'female' ? '♀' : '♂';
+      const sexColor = bird?.gender === 'female' ? '#be123c' : '#1d4ed8';
+
+      const birdDetailsBody = [
+        bird?.color || '',
+        bird?.details || '',
+        bird?.notes || ''
+      ].filter(Boolean).join('\n');
+
+      const sireEntry = getAncestorEntryByKey(p, 'sire');
+      const damEntry = getAncestorEntryByKey(p, 'dam');
+
+      const g3Items = [
+        { key: 'sireSire', mark: '♂', color: '#1d4ed8', parentSlot: 'sire' },
+        { key: 'sireDam', mark: '♀', color: '#be123c', parentSlot: 'sire' },
+        { key: 'damSire', mark: '♂', color: '#1d4ed8', parentSlot: 'dam' },
+        { key: 'damDam', mark: '♀', color: '#be123c', parentSlot: 'dam' }
+      ];
+
+      const g4Items = Array.from({ length: 8 }, (_, idx) => ({
+        key: `g4_${idx}`,
+        mark: idx % 2 === 0 ? '♂' : '♀',
+        color: idx % 2 === 0 ? '#1d4ed8' : '#be123c',
+        parentG3Key: g3Items[Math.floor(idx / 2)].key
+      }));
+
+      const canvas = document.createElement('canvas');
+      // 20cm x 30cm at ~96 DPI -> 20cm ≈ 756px, 30cm ≈ 1134px (scaled cleanly at 2x for crisp print: 1512 x 2268)
+      const scaleFactor = 2;
+      const baseWidth = 756;  // 20 cm
+      const baseHeight = 1134; // 30 cm
+      canvas.width = baseWidth * scaleFactor;
+      canvas.height = baseHeight * scaleFactor;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scaleFactor, scaleFactor);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, baseWidth, baseHeight);
+
+      // Top Header Left: Loft & Contact
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 18px Inter, Arial, sans-serif';
+      ctx.fillText('LOFT MAHMOUD AWAD', 18, 28);
+
+      ctx.fillStyle = '#4b5563';
+      ctx.font = '600 10.5px Inter, Arial, sans-serif';
+      ctx.fillText('Tanta  •  Tel: 01069696229', 18, 45);
+
+      // Top Header Right: Ring Number only (no secondary pairing/date subtitle beneath it)
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 16px Inter, Arial, sans-serif';
+      ctx.fillText(`"${ringLabel}"  ${sexMark}`, baseWidth - 18, 34);
+      ctx.textAlign = 'left';
+
+      // Clean Divider Line under Header
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(18, 57);
+      ctx.lineTo(baseWidth - 18, 57);
+      ctx.stroke();
+
+      const topY = 70;
+      const bottomY = baseHeight - 18;
+      const bodyH = bottomY - topY;
+      const colGap = 15;
+      const colCount = 4;
+      const colW = Math.floor((baseWidth - 36 - colGap * (colCount - 1)) / colCount);
+
+      const col1X = 18;
+      const col2X = col1X + colW + colGap;
+      const col3X = col2X + colW + colGap;
+      const col4X = col3X + colW + colGap;
+
+      // Col 1: Bird
+      const birdBoxH = 292;
+      const birdBoxY = topY + Math.floor((bodyH - birdBoxH) / 2);
+      drawPedigreeBoxOnCanvas(ctx, col1X, birdBoxY, colW, birdBoxH, ringLabel, birdDetailsBody, sexMark, sexColor);
+      const birdRightMidY = birdBoxY + birdBoxH / 2;
+
+      // Col 2: Sire & Dam
+      const sireParts = splitRingAndDetails(sireEntry.info);
+      const damParts = splitRingAndDetails(damEntry.info);
+      const pBoxH = 266;
+      const pGroupGap = 96;
+      const pTotalH = pBoxH * 2 + pGroupGap;
+      const sireY = topY + Math.floor((bodyH - pTotalH) / 2);
+      const damY = sireY + pBoxH + pGroupGap;
+      drawPedigreeBoxOnCanvas(ctx, col2X, sireY, colW, pBoxH, sireParts.ringTitle, sireParts.detailsBody, '♂', '#1d4ed8');
+      drawPedigreeBoxOnCanvas(ctx, col2X, damY, colW, pBoxH, damParts.ringTitle, damParts.detailsBody, '♀', '#be123c');
+
+      const sireMidY = sireY + pBoxH / 2;
+      const damMidY = damY + pBoxH / 2;
+      drawRedConnectorLine(ctx, col1X + colW, birdRightMidY, col2X, sireMidY);
+      drawRedConnectorLine(ctx, col1X + colW, birdRightMidY, col2X, damMidY);
+
+      // Col 3: Grandparents
+      const g3BoxH = 152;
+      const g3PairGap = 14;
+      const g3Positions = [
+        sireMidY - (g3BoxH + g3PairGap / 2),
+        sireMidY + g3PairGap / 2,
+        damMidY - (g3BoxH + g3PairGap / 2),
+        damMidY + g3PairGap / 2
+      ];
+      const g3Centers = {};
+      g3Items.forEach((item, idx) => {
+        const y = g3Positions[idx];
+        const parts = splitRingAndDetails(getAncestorEntryByKey(p, item.key).info);
+        drawPedigreeBoxOnCanvas(ctx, col3X, y, colW, g3BoxH, parts.ringTitle, parts.detailsBody, item.mark, item.color);
+        const midY = y + g3BoxH / 2;
+        g3Centers[item.key] = midY;
+        drawRedConnectorLine(ctx, col2X + colW, item.parentSlot === 'sire' ? sireMidY : damMidY, col3X, midY);
+      });
+
+      // Col 4: Gen 4 (two equal-sized boxes branching cleanly from each grandparent)
+      const g4PairGap = 8;
+      g3Items.forEach((g3Item, g3Idx) => {
+        const parentTop = g3Positions[g3Idx];
+        const parentMid = g3Centers[g3Item.key];
+        const g4BoxH = Math.floor((g3BoxH - g4PairGap) / 2);
+        const childIndices = [g3Idx * 2, g3Idx * 2 + 1];
+
+        childIndices.forEach((childIdx, subIdx) => {
+          const item = g4Items[childIdx];
+          const y = subIdx === 0 ? parentTop : (parentTop + g4BoxH + g4PairGap);
+          const parts = splitRingAndDetails(getAncestorEntryByKey(p, item.key).info);
+          drawPedigreeBoxOnCanvas(ctx, col4X, y, colW, g4BoxH, parts.ringTitle, parts.detailsBody, item.mark, item.color);
+          const midY = y + g4BoxH / 2;
+          drawRedConnectorLine(ctx, col3X + colW, parentMid, col4X, midY);
+        });
+      });
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function openBirdPedigreeImageModal(birdId) {
+      const bird = appState.stock.find(b => b.id === birdId) || appState.stock[0];
+      if (!bird) {
+        showToast('No bird record found.');
+        return;
+      }
+      const dataUrl = buildPedigreeTreeImageDataUrl(bird);
+      const modal = document.getElementById('pedigreeImageViewerModal');
+      const imgEl = document.getElementById('pedigreeGeneratedImageEl');
+      const dlEl = document.getElementById('downloadPedigreeImageLink');
+      const titleEl = document.getElementById('pedigreeImageModalTitle');
+      const ringInfo = buildFullRingDisplay(bird);
+
+      if (imgEl) imgEl.src = dataUrl;
+      if (dlEl) {
+        dlEl.href = dataUrl;
+        dlEl.download = `Pedigree-${(ringInfo.combined || bird.ring || 'bird').replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
+      }
+      if (titleEl) titleEl.textContent = `Pedigree — ${ringInfo.combined || bird.ring || ''}`;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function openPairPedigreeImageModal(pairId) {
+      const pair = appState.breeding.find(p => p.id === pairId);
+      const matchedCockBird = pair ? findStockBirdByRingText(pair.cock) : null;
+      const matchedDamBird = pair ? findStockBirdByRingText(pair.hen) : null;
+      const baseBird = findMatchingBirdForPair(pair) || {
+        ring: buildFullRingDisplay(pair || {}).combined || pair?.ring || pair?.cock || '',
+        origin: pair?.origin || '',
+        year: pair?.year || '',
+        gender: 'male',
+        color: '',
+        bredBy: pair ? `${pair.cock} × ${pair.hen}` : '',
+        details: pair?.notes || '',
+        pedigree: {}
+      };
+
+      const combinedPedigree = JSON.parse(JSON.stringify(baseBird.pedigree || {}));
+
+      const buildParentBlockWithDetails = (parentBird, fallbackRingText, fallbackSexLabel) => {
+        const ringText = parentBird
+          ? (buildFullRingDisplay(parentBird).combined || parentBird.ring || fallbackRingText || '')
+          : String(fallbackRingText || '').trim();
+        const extraDetails = parentBird
+          ? [
+              parentBird.color || '',
+              parentBird.details || '',
+              parentBird.notes || ''
+            ].filter(Boolean).join('\n')
+          : '';
+        return [ringText, extraDetails].filter(Boolean).join('\n') || fallbackSexLabel;
+      };
+
+      if (pair?.cock || matchedCockBird) {
+        combinedPedigree.sire = {
+          info: buildParentBlockWithDetails(matchedCockBird, pair?.cock, 'Sire')
+        };
+        if (matchedCockBird) {
+          mergeParentPedigreeIntoTarget(combinedPedigree, matchedCockBird, 'sire');
+        }
+      }
+      if (pair?.hen || matchedDamBird) {
+        combinedPedigree.dam = {
+          info: buildParentBlockWithDetails(matchedDamBird, pair?.hen, 'Dam')
+        };
+        if (matchedDamBird) {
+          mergeParentPedigreeIntoTarget(combinedPedigree, matchedDamBird, 'dam');
+        }
+      }
+
+      const pairBirdRecord = {
+        ...baseBird,
+        origin: pair?.origin ?? baseBird.origin ?? '',
+        year: pair?.year ?? baseBird.year ?? '',
+        ring: pair?.ring || buildFullRingDisplay(pair || {}).combined || pair?.cock || '',
+        bredBy: pair ? `${pair.cock} × ${pair.hen}` : (baseBird.bredBy || ''),
+        details: pair?.notes || baseBird.details || '',
+        pedigree: combinedPedigree
+      };
+
+      const dataUrl = buildPedigreeTreeImageDataUrl(pairBirdRecord, {
+        ringOverride: pair ? (buildFullRingDisplay(pair).combined || `${pair.cock} × ${pair.hen}`) : undefined,
+        rightTitle: pair?.date ? `Pairing: ${pair.date}` : 'LOFT MAHMOUD AWAD'
+      });
+      const modal = document.getElementById('pedigreeImageViewerModal');
+      const imgEl = document.getElementById('pedigreeGeneratedImageEl');
+      const dlEl = document.getElementById('downloadPedigreeImageLink');
+      const titleEl = document.getElementById('pedigreeImageModalTitle');
+
+      if (imgEl) imgEl.src = dataUrl;
+      if (dlEl) {
+        dlEl.href = dataUrl;
+        dlEl.download = `Pedigree-${(pair ? `${pair.cock}_${pair.hen}` : 'pair').replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
+      }
+      if (titleEl) titleEl.textContent = `Pedigree — ${pair ? `${pair.cock} × ${pair.hen}` : 'Pair'}`;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function printPedigreeImageModal() {
+      const imgEl = document.getElementById('pedigreeGeneratedImageEl');
+      if (!imgEl?.src) return;
+      const win = window.open('', '_blank');
+      if (!win) {
+        window.print();
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html><head><title>Pedigree - Loft Mahmoud Awad</title><style>@page{size:20cm 30cm;margin:0}body{margin:0;padding:0;width:20cm;height:30cm;background:#fff;display:flex;justify-content:center;align-items:center}img{width:20cm;height:30cm;object-fit:contain;display:block}</style></head><body><img src="${imgEl.src}" onload="window.print();"/></body></html>`);
+      win.document.close();
+    }
+
+    function closePedigreeImageModal() {
+      const modal = document.getElementById('pedigreeImageViewerModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openAddPairModal() {
+      const cocks = appState.stock.filter(b => b.gender === 'male');
+      const hens = appState.stock.filter(b => b.gender === 'female');
+      const cockSelect = document.getElementById('pairCock');
+      const henSelect = document.getElementById('pairHen');
+
+      if (cockSelect) {
+        cockSelect.innerHTML = cocks.length
+          ? cocks.map(b => {
+              const label = buildFullRingDisplay(b).combined || b.ring;
+              const offspringTag = b.bredBy ? ` — فرخ ${b.bredBy}` : '';
+              return `<option value="${escapeHTML(label)}">${escapeHTML(label)}${escapeHTML(offspringTag)}${b.color ? ' - ' + escapeHTML(b.color) : ''}</option>`;
+            }).join('')
+          : `<option value="">No Cocks in Stock</option>`;
+      }
+
+      if (henSelect) {
+        henSelect.innerHTML = hens.length
+          ? hens.map(b => {
+              const label = buildFullRingDisplay(b).combined || b.ring;
+              const offspringTag = b.bredBy ? ` — فرخ ${b.bredBy}` : '';
+              return `<option value="${escapeHTML(label)}">${escapeHTML(label)}${escapeHTML(offspringTag)}${b.color ? ' - ' + escapeHTML(b.color) : ''}</option>`;
+            }).join('')
+          : `<option value="">No Hens in Stock</option>`;
+      }
+
+      document.getElementById('pairOrigin').value = '';
+      document.getElementById('pairYear').value = '';
+      document.getElementById('pairRing').value = '';
+      document.getElementById('pairDate').value = '';
+      document.getElementById('pairNotes').value = '';
+      document.getElementById('pairModal').dataset.editId = '';
+      document.getElementById('pairModal').classList.remove('hidden');
+    }
+
+    function openEditPairModal(pairId) {
+      const pair = appState.breeding.find(p => p.id === pairId);
+      if (!pair) return;
+      openAddPairModal();
+      const info = buildFullRingDisplay(pair);
+      document.getElementById('pairModal').dataset.editId = pair.id;
+      document.getElementById('pairOrigin').value = info.origin || '';
+      document.getElementById('pairYear').value = info.year || '';
+      document.getElementById('pairRing').value = info.number || pair.ring || '';
+      if (pair.cock) document.getElementById('pairCock').value = pair.cock;
+      if (pair.hen) document.getElementById('pairHen').value = pair.hen;
+      document.getElementById('pairDate').value = pair.date || '';
+      document.getElementById('pairNotes').value = pair.notes || '';
+    }
+
+    function closePairModal() {
+      const modal = document.getElementById('pairModal');
+      if (modal) modal.dataset.editId = '';
+      modal.classList.add('hidden');
+    }
+
+    function handlePairSubmit(event) {
+      event.preventDefault();
+      const editId = document.getElementById('pairModal')?.dataset.editId || '';
+      const origin = (document.getElementById('pairOrigin')?.value || '').trim().toUpperCase();
+      const year = (document.getElementById('pairYear')?.value || '').trim();
+      const ring = (document.getElementById('pairRing')?.value || '').trim();
+      const record = {
+        id: editId || ('pair_' + Date.now()),
+        origin,
+        year,
+        ring,
+        cock: document.getElementById('pairCock').value.trim(),
+        hen: document.getElementById('pairHen').value.trim(),
+        date: document.getElementById('pairDate').value.trim(),
+        notes: document.getElementById('pairNotes').value.trim()
+      };
+      if (editId) {
+        const idx = appState.breeding.findIndex(p => p.id === editId);
+        if (idx !== -1) appState.breeding[idx] = record;
+      } else {
+        appState.breeding.push(record);
+      }
+      saveState();
+      closePairModal();
+      renderBreedingList();
+      showToast(editId ? 'Breeding pair updated.' : 'Breeding pair added.');
+    }
+
+    function closePairModal() {
+      document.getElementById('pairModal').classList.add('hidden');
+    }
+
+    function handlePairSubmit(event) {
+      event.preventDefault();
+      const origin = (document.getElementById('pairOrigin')?.value || '').trim().toUpperCase();
+      const year = (document.getElementById('pairYear')?.value || '').trim();
+      const ring = (document.getElementById('pairRing')?.value || '').trim();
+      appState.breeding.push({
+        id: 'pair_' + Date.now(),
+        origin,
+        year,
+        ring,
+        cock: document.getElementById('pairCock').value.trim(),
+        hen: document.getElementById('pairHen').value.trim(),
+        date: document.getElementById('pairDate').value.trim(),
+        notes: document.getElementById('pairNotes').value.trim()
+      });
+      saveState();
+      closePairModal();
+      renderBreedingList();
+      showToast('Breeding pair added.');
+    }
+
+    function deletePair(pairId) {
+      appState.breeding = appState.breeding.filter(p => p.id !== pairId);
+      saveState();
+      renderBreedingList();
+      showToast('Pair removed.');
+    }
+
+    function loadFeedEditor() {
+      if (!Array.isArray(appState.feed?.mixes)) {
+        appState.feed = { mixes: JSON.parse(JSON.stringify(DEFAULT_STATE.feed.mixes)) };
+      }
+      renderFeedMixes();
+    }
+
+    function addNewFeedModalRow(kiloVal = '1 كيلو', nameVal = '') {
+      const list = document.getElementById('newFeedModalItemsList');
+      if (!list) return;
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-12 gap-2 items-center';
+      row.innerHTML = `
+        <input type="text" data-modal-kilo value="${escapeHTML(kiloVal)}" placeholder="1 كيلو" class="col-span-4 bg-obsidian border border-gold/30 focus:border-gold rounded-lg px-2.5 py-1.5 text-xs text-goldLight font-bold outline-none" />
+        <input type="text" data-modal-name value="${escapeHTML(nameVal)}" placeholder="اسم الحاجة" class="col-span-8 bg-obsidian border border-gold/30 focus:border-gold rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+      `;
+      list.appendChild(row);
+    }
+
+    function openNewFeedTypeModal(mixId = '') {
+      const modal = document.getElementById('newFeedTypeModal');
+      const titleEl = document.getElementById('newFeedTypeModalTitle');
+      const idInput = document.getElementById('editingFeedMixId');
+      const nameInput = document.getElementById('newFeedMixName');
+      const list = document.getElementById('newFeedModalItemsList');
+      if (!modal || !list) return;
+
+      list.innerHTML = '';
+      if (mixId) {
+        const mix = (appState.feed.mixes || []).find(m => m.id === mixId);
+        if (!mix) return;
+        if (titleEl) titleEl.textContent = 'تعديل العلّفة';
+        if (idInput) idInput.value = mix.id;
+        if (nameInput) nameInput.value = mix.name || '';
+        const items = Array.isArray(mix.items) && mix.items.length ? mix.items : [{ kilo: '1 كيلو', name: '' }];
+        items.forEach(it => addNewFeedModalRow(it.kilo || '', it.name || ''));
+      } else {
+        if (titleEl) titleEl.textContent = 'إضافة نوع جديد';
+        if (idInput) idInput.value = '';
+        if (nameInput) nameInput.value = '';
+        addNewFeedModalRow('1 كيلو', '');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeNewFeedTypeModal() {
+      const modal = document.getElementById('newFeedTypeModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleNewFeedTypeSubmit(event) {
+      event.preventDefault();
+      const editId = (document.getElementById('editingFeedMixId')?.value || '').trim();
+      const name = (document.getElementById('newFeedMixName')?.value || '').trim();
+      if (!name) return;
+
+      const rows = Array.from(document.querySelectorAll('#newFeedModalItemsList > div'));
+      const items = rows
+        .map((row, idx) => ({
+          id: 'item_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+          kilo: (row.querySelector('[data-modal-kilo]')?.value || '').trim(),
+          name: (row.querySelector('[data-modal-name]')?.value || '').trim()
+        }))
+        .filter(it => it.kilo || it.name);
+
+      if (editId) {
+        const idx = appState.feed.mixes.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          appState.feed.mixes[idx] = {
+            ...appState.feed.mixes[idx],
+            name,
+            items: items.length ? items : [{ id: 'item_' + Date.now(), kilo: '1 كيلو', name: '' }]
+          };
+        }
+      } else {
+        appState.feed.mixes.push({
+          id: 'mix_' + Date.now(),
+          name,
+          items: items.length ? items : [{ id: 'item_' + Date.now(), kilo: '1 كيلو', name: '' }]
+        });
+      }
+
+      saveState();
+      closeNewFeedTypeModal();
+      renderFeedMixes();
+      showToast(editId ? 'تم تحديث العلّفة.' : 'تمت إضافة النوع الجديد.');
+    }
+
+    function addFeedMixItem(mixId) {
+      const mix = appState.feed.mixes.find(m => m.id === mixId);
+      if (!mix) return;
+      mix.items.push({
+        id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        kilo: '1 كيلو',
+        name: ''
+      });
+      saveState();
+      renderFeedMixes();
+    }
+
+    function updateFeedMixItem(mixId, itemId, field, value) {
+      const mix = appState.feed.mixes.find(m => m.id === mixId);
+      if (!mix) return;
+      const item = mix.items.find(i => i.id === itemId);
+      if (!item) return;
+      item[field] = value;
+      saveState();
+    }
+
+    function renderFeedMixes() {
+      const container = document.getElementById('feedMixesContainer');
+      if (!container) return;
+
+      const mixes = appState.feed.mixes || [];
+      container.innerHTML = mixes.map((mix) => {
+        const itemsHtml = (mix.items || []).map((item, idx) => `
+          <div class="grid grid-cols-12 gap-2 items-center bg-obsidian/90 border border-gold/25 rounded-xl p-2">
+            <span class="col-span-1 text-center text-xs font-bold text-goldLight">${idx + 1}</span>
+            <input
+              type="text"
+              value="${escapeHTML(item.kilo || '')}"
+              onchange="updateFeedMixItem('${escapeHTML(mix.id)}', '${escapeHTML(item.id)}', 'kilo', this.value)"
+              placeholder="1 كيلو"
+              class="col-span-4 sm:col-span-3 bg-charcoal border border-gold/30 focus:border-gold rounded-lg px-2.5 py-1.5 text-xs text-goldLight font-bold outline-none"
+            />
+            <input
+              type="text"
+              value="${escapeHTML(item.name || '')}"
+              onchange="updateFeedMixItem('${escapeHTML(mix.id)}', '${escapeHTML(item.id)}', 'name', this.value)"
+              placeholder="اسم الحاجة (ذرة / فول...)"
+              class="col-span-7 sm:col-span-8 bg-charcoal border border-gold/30 focus:border-gold rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
+            />
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-charcoal border border-gold/40 rounded-2xl p-4 flex flex-col gap-3 shadow-lg">
+            <div class="flex items-center justify-center border-b border-gold/20 pb-2.5">
+              <span class="text-sm font-bold text-goldLight text-center">${escapeHTML(mix.name || '')}</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              ${itemsHtml || `<div class="text-xs text-zinc-400 py-2 text-center">لا توجد بنود بعد.</div>`}
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <button
+                type="button"
+                onclick="addFeedMixItem('${escapeHTML(mix.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-[11px] font-bold text-goldLight cursor-pointer"
+              >
+                إضافة
+              </button>
+              <button
+                type="button"
+                aria-label="تعديل"
+                title="تعديل"
+                onclick="openNewFeedTypeModal('${escapeHTML(mix.id)}')"
+                class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/35 text-goldLight cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTreatmentsList() {
+      const container = document.getElementById('treatmentsListContainer');
+      if (!container) return;
+
+      if (appState.treatments.length === 0) {
+        container.innerHTML = `
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-6 text-center text-zinc-400 text-sm" dir="rtl">
+            لا توجد علاجات مسجلة حالياً. اضغط على "+ إضافة علاج".
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.treatments.map(trt => `
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 flex flex-col gap-2" dir="rtl">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-goldLight">${escapeHTML(trt.name)}</h3>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="تعديل" title="تعديل" onclick="openTreatmentModal('${escapeHTML(trt.id)}')" class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/30 text-goldLight cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                </svg>
+              </button>
+              <button type="button" aria-label="حذف" title="حذف" onclick="deleteTreatment('${escapeHTML(trt.id)}')" class="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-200 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="text-xs text-zinc-300"><strong class="text-white">الجرعة:</strong> ${escapeHTML(trt.dosage)}</div>
+          <div class="text-xs text-zinc-300 leading-relaxed"><strong class="text-white">طريقة الاستعمال:</strong> ${escapeHTML(trt.usage)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openTreatmentModal(treatmentId = '') {
+      const existing = treatmentId ? appState.treatments.find(t => t.id === treatmentId) : null;
+      document.getElementById('treatmentEditId').value = existing ? existing.id : '';
+      document.getElementById('treatmentName').value = existing ? existing.name : '';
+      document.getElementById('treatmentDosage').value = existing ? existing.dosage : '';
+      document.getElementById('treatmentUsage').value = existing ? existing.usage : '';
+      document.getElementById('treatmentModalTitle').textContent = existing ? 'تعديل العلاج' : 'إضافة علاج جديد';
+      document.getElementById('treatmentModal').classList.remove('hidden');
+    }
+
+    function closeTreatmentModal() {
+      document.getElementById('treatmentModal').classList.add('hidden');
+    }
+
+    function handleTreatmentSubmit(event) {
+      event.preventDefault();
+      const editId = document.getElementById('treatmentEditId').value.trim();
+      const obj = {
+        id: editId || ('trt_' + Date.now()),
+        name: document.getElementById('treatmentName').value.trim(),
+        dosage: document.getElementById('treatmentDosage').value.trim(),
+        usage: document.getElementById('treatmentUsage').value.trim()
+      };
+
+      if (editId) {
+        const idx = appState.treatments.findIndex(t => t.id === editId);
+        if (idx !== -1) appState.treatments[idx] = obj;
+      } else {
+        appState.treatments.push(obj);
+      }
+
+      saveState();
+      closeTreatmentModal();
+      renderTreatmentsList();
+      showToast('تم حفظ العلاج.');
+    }
+
+    function deleteTreatment(treatmentId) {
+      appState.treatments = appState.treatments.filter(t => t.id !== treatmentId);
+      saveState();
+      renderTreatmentsList();
+      showToast('تم حذف العلاج.');
+    }
+
+    function exportBackupJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'loft-mahmoud-awad-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exported.');
+      } catch (err) {
+        console.error(err);
+        showToast('Export failed.');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || '{}'));
+          if (!parsed || !Array.isArray(parsed.stock)) {
+            showToast('Invalid backup file.');
+            return;
+          }
+          appState = {
+            stock: parsed.stock,
+            breeding: Array.isArray(parsed.breeding) ? parsed.breeding : [],
+            feed: {
+              light: parsed.feed?.light ?? '',
+              heavy: parsed.feed?.heavy ?? ''
+            },
+            treatments: Array.isArray(parsed.treatments) ? parsed.treatments : []
+          };
+          saveState();
+          updateCounts();
+          showToast('Backup imported successfully.');
+        } catch (err) {
+          console.error(err);
+          showToast('Failed to read JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAncestorFormFields();
+      updateCounts();
+      openView('homeView');
+    });
+  </script>
+</body>
+</html>
